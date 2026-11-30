@@ -5,7 +5,7 @@ curl -sS https://getheli.ru/v1/chat/completions \
   -H "Authorization: Bearer ${HELI_API_KEY}" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "openai/gpt-4.1-mini",
+    "model": "deepseek/deepseek-v4-flash",
     "messages": [{"role": "user", "content": "Привет!"}]
   }'
 echo

@@ -6,10 +6,10 @@
 
 1. **Credentials → Create credential → OpenAI API**.
 2. **API Key**: ваш ключ `sk-heli-...`.
-3. **Base URL**: `https://getheli.ru/v1` (вместо `https://api.openai.com/v1`). Organization ID оставьте пустым.
+3. В поле **Base URL** укажите `https://getheli.ru/v1`. Organization ID оставьте пустым.
 4. В ноде **OpenAI Chat Model** (AI Agent, Basic LLM Chain) или **OpenAI → Message a model** выберите этот credential.
-5. Модель укажите по ID (режим *By ID*), например `openai/gpt-4.1-mini`, `anthropic/claude-sonnet-4.6`
-   или `deepseek/deepseek-v4-flash`. Список — на [getheli.ru/models](https://getheli.ru/models).
+5. Модель укажите по ID (режим *By ID*). В примерах этого репозитория по умолчанию `deepseek/deepseek-v4-flash`.
+   Другие слаги, например `openai/gpt-4.1-mini` или `anthropic/claude-sonnet-4.6`, сверьте на [getheli.ru/models](https://getheli.ru/models?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n).
 
 Поле Base URL есть в OpenAI credential в актуальных версиях n8n. Если в вашей версии его нет, используйте способ 2.
 
@@ -25,10 +25,14 @@
 
 ```json
 {
-  "model": "openai/gpt-4.1-mini",
+  "model": "deepseek/deepseek-v4-flash",
   "messages": [{ "role": "user", "content": "{{ $json.prompt }}" }]
 }
 ```
 
 Храните ключ в credentials n8n, а не в тексте workflow.
 При нулевом балансе Heli вернёт `402` — нода покажет ошибку, пополните баланс в кабинете.
+
+Черновики ответов на отзывы Wildberries и Ozon: [wb-ozon-reviews-bot/n8n](../wb-ozon-reviews-bot/n8n).
+
+[Powered by Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n)

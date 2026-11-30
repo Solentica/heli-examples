@@ -15,7 +15,7 @@ client = OpenAI(
 
 try:
     response = client.chat.completions.create(
-        model=os.getenv("HELI_MODEL", "openai/gpt-4.1-mini"),
+        model=os.getenv("HELI_MODEL", "deepseek/deepseek-v4-flash"),
         messages=[{"role": "user", "content": "ping"}],
     )
     print(response.choices[0].message.content)

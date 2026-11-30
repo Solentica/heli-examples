@@ -17,3 +17,7 @@ python embeddings.py
 export OPENAI_API_KEY=sk-heli-ВАШ_КЛЮЧ
 export OPENAI_BASE_URL=https://getheli.ru/v1
 ```
+
+В `chat.py` модель по умолчанию — `deepseek/deepseek-v4-flash` (переменная `HELI_MODEL`). Слаги — в [каталоге Heli](https://getheli.ru/models?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=langchain).
+
+[Powered by Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=langchain)
