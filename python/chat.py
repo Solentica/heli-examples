@@ -17,9 +17,8 @@ client = OpenAI(
 prompt = sys.argv[1] if len(sys.argv) > 1 else "Привет! Ответь одним предложением."
 
 response = client.chat.completions.create(
-    # Любой слаг из https://getheli.ru/models, например
-    # anthropic/claude-sonnet-4.6, deepseek/deepseek-v4-flash, google/gemini-2.5-flash
-    model=os.getenv("HELI_MODEL", "openai/gpt-4.1-mini"),
+    # Слаг из https://getheli.ru/models. По умолчанию deepseek/deepseek-v4-flash.
+    model=os.getenv("HELI_MODEL", "deepseek/deepseek-v4-flash"),
     messages=[{"role": "user", "content": prompt}],
 )
 

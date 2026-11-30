@@ -37,7 +37,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ model: 'openai/gpt-4.1-mini', messages: [{ role: 'user', content: $json.prompt }] }) }}",
+        "jsonBody": "={{ JSON.stringify({ model: 'deepseek/deepseek-v4-flash', messages: [{ role: 'user', content: $json.prompt }] }) }}",
         "options": {}
       },
       "id": "7f0a1c2e-0003-4c5d-9a10-000000000003",

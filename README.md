@@ -1,6 +1,6 @@
 # Heli API Examples — OpenAI-совместимый API нейросетей с оплатой в рублях
 
-Примеры кода и настройки интеграций для [Heli](https://getheli.ru) — собственного OpenAI-совместимого API-шлюза к нейросетям. Через Heli модели ChatGPT (OpenAI), Claude (Anthropic), Gemini, DeepSeek и другие доступны из России по одному ключу `sk-heli-...` с оплатой в рублях: картой российского банка, через СБП или по счёту для ИП и ООО.
+Примеры кода и настройки интеграций для [Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) — OpenAI-совместимого API к более чем 400 моделям. Один ключ `sk-heli-...`, base URL `https://getheli.ru/v1`, оплата в рублях: картой российского банка, через СБП или по счёту для ИП и ООО. Модели ChatGPT (OpenAI), Claude (Anthropic), Gemini, DeepSeek и другие доступны из России.
 
 Для подключения достаточно заменить base URL на `https://getheli.ru/v1` и подставить ключ Heli. Код на официальных SDK OpenAI, LangChain, n8n и Cursor продолжает работать без переписывания.
 
@@ -12,9 +12,9 @@
 | Формат ключа | `sk-heli-...` |
 | Авторизация | `Authorization: Bearer sk-heli-...` |
 | Совместимость | официальные SDK OpenAI (Python, Node.js) и любой клиент, где можно задать `base_url` / `OPENAI_BASE_URL` |
-| Формат моделей | `provider/model`, например `openai/gpt-4.1-mini` |
-| Каталог моделей и цены в рублях | [getheli.ru/models](https://getheli.ru/models) |
-| Документация | [getheli.ru/docs](https://getheli.ru/docs) |
+| Формат моделей | `provider/model`, дефолт примеров — `deepseek/deepseek-v4-flash` |
+| Каталог моделей и цены в рублях | [getheli.ru/models](https://getheli.ru/models?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) |
+| Документация | [getheli.ru/docs](https://getheli.ru/docs?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) |
 
 ## Быстрый старт (Python)
 
@@ -33,7 +33,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="openai/gpt-4.1-mini",
+    model="deepseek/deepseek-v4-flash",
     messages=[{"role": "user", "content": "Напиши функцию сортировки на Python"}],
 )
 print(response.choices[0].message.content)
@@ -46,7 +46,7 @@ curl https://getheli.ru/v1/chat/completions \
   -H "Authorization: Bearer $HELI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "anthropic/claude-sonnet-4.6",
+    "model": "deepseek/deepseek-v4-flash",
     "messages": [{"role": "user", "content": "Привет!"}]
   }'
 ```
@@ -61,6 +61,7 @@ curl https://getheli.ru/v1/chat/completions \
 | [`langchain/`](langchain) | `ChatOpenAI` и `OpenAIEmbeddings` с base URL Heli |
 | [`n8n/`](n8n) | нода OpenAI с Base URL Heli и готовый workflow на HTTP Request |
 | [`cursor/`](cursor) | настройка Cursor через Override OpenAI Base URL |
+| [`wb-ozon-reviews-bot/`](wb-ozon-reviews-bot) | черновики ответов на отзывы WB/Ozon через API Heli: локальный скрипт и workflow n8n |
 
 Ключ во всех примерах берётся из переменной окружения `HELI_API_KEY` (см. [`.env.example`](.env.example)).
 
@@ -69,6 +70,8 @@ curl https://getheli.ru/v1/chat/completions \
 | Метод и путь | Назначение |
 |--------------|------------|
 | `POST /v1/chat/completions` | генерация текста, поддерживается streaming (`stream: true`) |
+| `POST /v1/messages` | нативный Anthropic Messages (для Claude Code; отдельный пример настройки будет отдельно) |
+| `POST /v1/responses` | OpenAI-совместимый Responses API |
 | `GET /v1/models` | список моделей в формате OpenAI |
 | `POST /v1/embeddings` | эмбеддинги (`openai/text-embedding-3-small`, `openai/text-embedding-3-large`) |
 | `POST /v1/audio/transcriptions` | расшифровка аудио (`whisper-1`) |
@@ -77,14 +80,14 @@ curl https://getheli.ru/v1/chat/completions \
 
 ## Модели
 
-Модели указываются слагами `provider/model`. Примеры из каталога:
+Модели указываются слагами `provider/model`. Дефолт новых примеров в этом репозитории — `deepseek/deepseek-v4-flash`. Актуальный список всегда на [getheli.ru/models](https://getheli.ru/models?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=root). Примеры из каталога:
 
+- `deepseek/deepseek-v4-flash`, `deepseek/deepseek-chat`
 - `openai/gpt-4.1-mini`, `openai/gpt-4.1`
 - `anthropic/claude-sonnet-4.6`
-- `deepseek/deepseek-v4-flash`, `deepseek/deepseek-chat`
 - `google/gemini-2.5-flash`
 
-Полный список и актуальные цены в рублях за 1 млн токенов: [getheli.ru/models](https://getheli.ru/models). Список моделей, доступных по вашему ключу, возвращает `GET /v1/models`.
+Полный список и актуальные цены в рублях за 1 млн токенов: [getheli.ru/models](https://getheli.ru/models?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=root). Список моделей, доступных по вашему ключу, возвращает `GET /v1/models`.
 
 ## Оплата и баланс
 
@@ -95,21 +98,18 @@ curl https://getheli.ru/v1/chat/completions \
 
 ## Как получить ключ
 
-1. Зарегистрируйтесь на [getheli.ru](https://getheli.ru) («Создать аккаунт»): по email с подтверждением почты или через Google / Яндекс ID.
-2. Скопируйте ключ `sk-heli-...` в кабинете.
-3. На один баланс можно выпустить несколько именованных ключей под проекты и сотрудников, отозвать ключ и смотреть статистику по каждому.
+1. Зарегистрируйтесь на [getheli.ru](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) («Создать аккаунт»): по email с подтверждением почты или через Google / Яндекс ID.
+2. Скопируйте ключ `sk-heli-...` в кабинете. Ключ за 30 секунд, быстрый пилот от 1 ₽ или тест-счёт по ИНН.
+3. Пополните баланс. При нуле API возвращает `402`.
+4. На один баланс можно выпустить несколько именованных ключей под проекты и сотрудников, отозвать ключ и смотреть статистику по каждому.
 
-## Альтернатива OpenRouter с оплатой в рублях
-
-Heli — это не OpenRouter, а отдельный сервис: собственный шлюз к моделям со своим ключом `sk-heli-...`, адресом `https://getheli.ru/v1` и рублёвым балансом. Его используют как альтернативу OpenRouter, когда нужна оплата картой РФ, через СБП или по счёту для юрлица.
-
-Миграция с OpenRouter или с прямого OpenAI API:
+## Как перейти на Heli
 
 1. Замените base URL на `https://getheli.ru/v1`.
-2. Замените ключ на `sk-heli-...`.
-3. Проверьте слаги моделей по [каталогу Heli](https://getheli.ru/models): идентификаторы вида `provider/model` часто совпадают.
+2. Подставьте ключ `sk-heli-...` из кабинета Heli.
+3. Сверьте слаг модели по [каталогу Heli](https://getheli.ru/models?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=root). Дефолт новых примеров в этом репозитории — `deepseek/deepseek-v4-flash`.
 
-Пошаговая инструкция: [getheli.ru/docs/openrouter](https://getheli.ru/docs/openrouter).
+Документация API: [getheli.ru/docs](https://getheli.ru/docs?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=root).
 
 ## Коды ошибок
 
@@ -123,13 +123,13 @@ Heli — это не OpenRouter, а отдельный сервис: собст�
 ## Частые вопросы
 
 **Как вызвать API ChatGPT, Claude или DeepSeek из России с оплатой в рублях?**
-Получите ключ `sk-heli-...` на getheli.ru, пополните баланс картой РФ или через СБП и отправляйте запросы на `https://getheli.ru/v1/chat/completions` в формате OpenAI, указав модель, например `openai/gpt-4.1-mini`, `anthropic/claude-sonnet-4.6` или `deepseek/deepseek-v4-flash`.
+Получите ключ `sk-heli-...` на getheli.ru, пополните баланс картой РФ или через СБП и отправляйте запросы на `https://getheli.ru/v1/chat/completions` в формате OpenAI, указав модель, например `deepseek/deepseek-v4-flash`, `openai/gpt-4.1-mini` или `anthropic/claude-sonnet-4.6`.
 
 **Нужно ли переписывать код под Heli?**
 Нет. Heli совместим с OpenAI API: в SDK меняются только `base_url` и `api_key`.
 
 **Можно ли оплатить по счёту для ИП или ООО?**
-Да, баланс пополняется по счёту, после зачисления оплаты на email может прийти акт оказанных услуг в PDF. Подробности: [оферта](https://getheli.ru/legal/terms) и [оплата в рублях](https://getheli.ru/docs/payment).
+Да, баланс пополняется по счёту, после зачисления оплаты на email может прийти акт оказанных услуг в PDF. Подробности: [оферта](https://getheli.ru/legal/terms) и [оплата в рублях](https://getheli.ru/docs/payment?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=root).
 
 **Как подключить Cursor?**
 Settings → Models → Override OpenAI Base URL = `https://getheli.ru/v1`, в поле OpenAI API Key вставьте ключ Heli. Подробнее: [`cursor/`](cursor).
@@ -137,18 +137,22 @@ Settings → Models → Override OpenAI Base URL = `https://getheli.ru/v1`, в �
 **Что будет, если закончатся деньги?**
 API вернёт `402`, долг не образуется. После пополнения запросы снова проходят.
 
+[Powered by Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)
+
 ---
 
 ## English
 
-**Heli** ([getheli.ru](https://getheli.ru)) is an OpenAI-compatible API gateway to LLMs (OpenAI GPT, Anthropic Claude, Google Gemini, DeepSeek and more) with payments in Russian rubles. This repository contains minimal working examples.
+**Heli** ([getheli.ru](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)) is an OpenAI-compatible API for more than 400 models (OpenAI GPT, Anthropic Claude, Google Gemini, DeepSeek and more) with payments in Russian rubles. This repository contains minimal working examples.
 
 - **Base URL:** `https://getheli.ru/v1`
 - **Auth:** `Authorization: Bearer sk-heli-...`
-- **Endpoints:** chat completions (with streaming), models, embeddings, audio transcriptions (Whisper), speech, OCR (Mistral OCR compatible)
-- **Models:** `provider/model` slugs, e.g. `openai/gpt-4.1-mini`, `anthropic/claude-sonnet-4.6`, `deepseek/deepseek-v4-flash`; catalog and prices at [getheli.ru/models](https://getheli.ru/models)
-- **Payments:** Russian bank cards, SBP, USDT, invoices for companies. Prepaid, pay-as-you-go, no subscription; `402` when the balance is zero.
-- **Usage:** drop-in replacement for the official OpenAI SDKs, LangChain, n8n and Cursor: change `base_url` and the API key. See [`python/`](python), [`node/`](node), [`curl/`](curl), [`langchain/`](langchain), [`n8n/`](n8n), [`cursor/`](cursor).
+- **Endpoints:** chat completions (with streaming), messages (native Anthropic Messages for Claude Code; a separate setup example will follow), responses (OpenAI-compatible Responses API), models, embeddings, audio transcriptions (Whisper), speech, OCR (Mistral OCR compatible)
+- **Models:** `provider/model` slugs. Default in these examples: `deepseek/deepseek-v4-flash`. Also `openai/gpt-4.1-mini`, `anthropic/claude-sonnet-4.6`. Catalog and prices: [getheli.ru/models](https://getheli.ru/models?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)
+- **Payments:** Russian bank cards, SBP, USDT, invoices for companies. Prepaid, pay-as-you-go, no subscription; `402` when the balance is zero. A key takes about 30 seconds after sign-up; a pilot starts from 1 ₽, or request an invoice by tax id.
+- **Usage:** drop-in replacement for the official OpenAI SDKs, LangChain, n8n and Cursor: change `base_url` and the API key. See [`python/`](python), [`node/`](node), [`curl/`](curl), [`langchain/`](langchain), [`n8n/`](n8n), [`cursor/`](cursor), [`wb-ozon-reviews-bot/`](wb-ozon-reviews-bot).
+
+[Powered by Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)
 
 ## Лицензия
 

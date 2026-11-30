@@ -9,7 +9,7 @@ import os
 from langchain_openai import ChatOpenAI
 
 llm = ChatOpenAI(
-    model=os.getenv("HELI_MODEL", "openai/gpt-4.1-mini"),
+    model=os.getenv("HELI_MODEL", "deepseek/deepseek-v4-flash"),
     api_key=os.environ["HELI_API_KEY"],
     base_url=os.getenv("HELI_BASE_URL", "https://getheli.ru/v1"),
     temperature=0.3,
