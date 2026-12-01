@@ -60,6 +60,7 @@ curl https://getheli.ru/v1/chat/completions \
 | [`curl/`](curl) | запросы без SDK: chat, streaming, models, embeddings, transcriptions, OCR |
 | [`langchain/`](langchain) | `ChatOpenAI` и `OpenAIEmbeddings` с base URL Heli |
 | [`n8n/`](n8n) | нода OpenAI с Base URL Heli и готовый workflow на HTTP Request |
+| [`n8n/multi-model-journal/`](n8n/multi-model-journal) | три шага на разных моделях через один ключ Heli и журнал токенов: workflow n8n и скрипт Python |
 | [`cursor/`](cursor) | настройка Cursor через Override OpenAI Base URL |
 | [`wb-ozon-reviews-bot/`](wb-ozon-reviews-bot) | черновики ответов на отзывы WB/Ozon через API Heli: локальный скрипт и workflow n8n |
 
@@ -150,7 +151,7 @@ API вернёт `402`, долг не образуется. После попо�
 - **Endpoints:** chat completions (with streaming), messages (native Anthropic Messages for Claude Code; a separate setup example will follow), responses (OpenAI-compatible Responses API), models, embeddings, audio transcriptions (Whisper), speech, OCR (Mistral OCR compatible)
 - **Models:** `provider/model` slugs. Default in these examples: `deepseek/deepseek-v4-flash`. Also `openai/gpt-4.1-mini`, `anthropic/claude-sonnet-4.6`. Catalog and prices: [getheli.ru/models](https://getheli.ru/models?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)
 - **Payments:** Russian bank cards, SBP, USDT, invoices for companies. Prepaid, pay-as-you-go, no subscription; `402` when the balance is zero. A key takes about 30 seconds after sign-up; a pilot starts from 1 ₽, or request an invoice by tax id.
-- **Usage:** drop-in replacement for the official OpenAI SDKs, LangChain, n8n and Cursor: change `base_url` and the API key. See [`python/`](python), [`node/`](node), [`curl/`](curl), [`langchain/`](langchain), [`n8n/`](n8n), [`cursor/`](cursor), [`wb-ozon-reviews-bot/`](wb-ozon-reviews-bot).
+- **Usage:** drop-in replacement for the official OpenAI SDKs, LangChain, n8n and Cursor: change `base_url` and the API key. See [`python/`](python), [`node/`](node), [`curl/`](curl), [`langchain/`](langchain), [`n8n/`](n8n), [`n8n/multi-model-journal/`](n8n/multi-model-journal), [`cursor/`](cursor), [`wb-ozon-reviews-bot/`](wb-ozon-reviews-bot).
 
 [Powered by Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)
 
