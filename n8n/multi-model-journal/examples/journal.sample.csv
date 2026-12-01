@@ -1,0 +1,4 @@
+шаг,model,время_запроса,prompt_tokens,completion_tokens,total_tokens
+Классификация,deepseek/deepseek-v4-flash,2026-12-01T08:15:00+03:00,120,40,160
+Черновик ответа,deepseek/deepseek-v4-flash,2026-12-01T08:15:02+03:00,180,90,270
+Проверка,deepseek/deepseek-v4-flash,2026-12-01T08:15:04+03:00,200,60,260

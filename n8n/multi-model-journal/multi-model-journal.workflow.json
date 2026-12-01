@@ -1,0 +1,443 @@
+{
+  "name": "Heli: несколько моделей и журнал токенов",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Три шага и журнал токенов\n\nКлюч храните только в credential Header Auth: Name Authorization, Value — Bearer и ключ из кабинета. Выберите этот credential в нодах Классификация, Черновик ответа и Проверка. В этом файле ключа нет.\n\nМодели меняются в ноде Настройки (MODEL_STEP1, MODEL_STEP2, MODEL_STEP3). По умолчанию везде deepseek/deepseek-v4-flash. Все три запроса идут на https://getheli.ru/v1/chat/completions.\n\nЖурнал берёт prompt_tokens, completion_tokens и total_tokens из usage. Если usage нет, ячейки остаются пустыми. Сумму в рублях смотрите в кабинете Heli и сверяйте по времени запроса. Нода Журнал CSV собирает файл journal.csv.",
+        "height": 340,
+        "width": 480
+      },
+      "id": "c4e1a901-0001-4b21-8d11-000000000001",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "c4e1a901-0002-4b21-8d11-000000000002",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "p1",
+              "name": "MODEL_STEP1",
+              "value": "deepseek/deepseek-v4-flash",
+              "type": "string"
+            },
+            {
+              "id": "p2",
+              "name": "MODEL_STEP2",
+              "value": "deepseek/deepseek-v4-flash",
+              "type": "string"
+            },
+            {
+              "id": "p3",
+              "name": "MODEL_STEP3",
+              "value": "deepseek/deepseek-v4-flash",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c4e1a901-0003-4b21-8d11-000000000003",
+      "name": "Настройки",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "p4",
+              "name": "text",
+              "value": "Здравствуйте. Заказ пришёл без инструкции. Подскажите, как включить устройство.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c4e1a901-0004-4b21-8d11-000000000004",
+      "name": "Обращение",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "p5",
+              "name": "время_запроса",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c4e1a901-0005-4b21-8d11-000000000005",
+      "name": "Время шага 1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://getheli.ru/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $('Настройки').first().json.MODEL_STEP1, temperature: 0.2, messages: [{ role: 'system', content: 'Ты классификатор обращений. Кратко по-русски укажи тему, срочность (низкая, средняя, высокая) и тон. Не добавляй фактов, которых нет в тексте.' }, { role: 'user', content: $('Обращение').first().json.text }] }) }}",
+        "options": {}
+      },
+      "id": "c4e1a901-0006-4b21-8d11-000000000006",
+      "name": "Классификация",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const usage = ($json.usage && typeof $json.usage === 'object') ? $json.usage : {};\nconst message = ($json.choices && $json.choices[0] && $json.choices[0].message) ? $json.choices[0].message.content : '';\nconst blank = (value) => (value === undefined || value === null) ? '' : value;\nreturn {\n  json: {\n    шаг: 'Классификация',\n    model: $('Настройки').first().json.MODEL_STEP1,\n    время_запроса: $('Время шага 1').first().json.время_запроса,\n    prompt_tokens: blank(usage.prompt_tokens),\n    completion_tokens: blank(usage.completion_tokens),\n    total_tokens: blank(usage.total_tokens),\n    текст: message || ''\n  }\n};"
+      },
+      "id": "c4e1a901-0007-4b21-8d11-000000000007",
+      "name": "Строка журнала 1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "p6",
+              "name": "время_запроса",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c4e1a901-0008-4b21-8d11-000000000008",
+      "name": "Время шага 2",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://getheli.ru/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $('Настройки').first().json.MODEL_STEP2, temperature: 0.2, messages: [{ role: 'system', content: 'Ты помощник поддержки. Напиши короткий вежливый ответ по-русски, 3-5 предложений. Не обещай скидку, срок или компенсацию, если этого нет в обращении и в классификации.' }, { role: 'user', content: 'Исходное обращение:\\n' + $('Обращение').first().json.text + '\\n\\nКлассификация:\\n' + ($('Строка журнала 1').first().json.текст || '') }] }) }}",
+        "options": {}
+      },
+      "id": "c4e1a901-0009-4b21-8d11-000000000009",
+      "name": "Черновик ответа",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const usage = ($json.usage && typeof $json.usage === 'object') ? $json.usage : {};\nconst message = ($json.choices && $json.choices[0] && $json.choices[0].message) ? $json.choices[0].message.content : '';\nconst blank = (value) => (value === undefined || value === null) ? '' : value;\nreturn {\n  json: {\n    шаг: 'Черновик ответа',\n    model: $('Настройки').first().json.MODEL_STEP2,\n    время_запроса: $('Время шага 2').first().json.время_запроса,\n    prompt_tokens: blank(usage.prompt_tokens),\n    completion_tokens: blank(usage.completion_tokens),\n    total_tokens: blank(usage.total_tokens),\n    текст: message || ''\n  }\n};"
+      },
+      "id": "c4e1a901-0010-4b21-8d11-000000000010",
+      "name": "Строка журнала 2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "p7",
+              "name": "время_запроса",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c4e1a901-0011-4b21-8d11-000000000011",
+      "name": "Время шага 3",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2160,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://getheli.ru/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $('Настройки').first().json.MODEL_STEP3, temperature: 0.2, messages: [{ role: 'system', content: 'Сократи черновик до 2-4 предложений. Убери обещания, которых не было в исходном обращении. Верни только итоговый текст.' }, { role: 'user', content: 'Исходное обращение:\\n' + $('Обращение').first().json.text + '\\n\\nЧерновик:\\n' + ($('Строка журнала 2').first().json.текст || '') }] }) }}",
+        "options": {}
+      },
+      "id": "c4e1a901-0012-4b21-8d11-000000000012",
+      "name": "Проверка",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2400,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const usage = ($json.usage && typeof $json.usage === 'object') ? $json.usage : {};\nconst message = ($json.choices && $json.choices[0] && $json.choices[0].message) ? $json.choices[0].message.content : '';\nconst blank = (value) => (value === undefined || value === null) ? '' : value;\nreturn {\n  json: {\n    шаг: 'Проверка',\n    model: $('Настройки').first().json.MODEL_STEP3,\n    время_запроса: $('Время шага 3').first().json.время_запроса,\n    prompt_tokens: blank(usage.prompt_tokens),\n    completion_tokens: blank(usage.completion_tokens),\n    total_tokens: blank(usage.total_tokens),\n    текст: message || ''\n  }\n};"
+      },
+      "id": "c4e1a901-0013-4b21-8d11-000000000013",
+      "name": "Строка журнала 3",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const fields = ['шаг', 'model', 'время_запроса', 'prompt_tokens', 'completion_tokens', 'total_tokens'];\nconst names = ['Строка журнала 1', 'Строка журнала 2', 'Строка журнала 3'];\nreturn names.map((name) => {\n  const source = $(name).first().json;\n  const json = {};\n  for (const field of fields) {\n    const value = source[field];\n    json[field] = (value === undefined || value === null) ? '' : value;\n  }\n  return { json };\n});"
+      },
+      "id": "c4e1a901-0014-4b21-8d11-000000000014",
+      "name": "Сборка журнала",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "journal.csv",
+          "headerRow": true,
+          "delimiter": ","
+        }
+      },
+      "id": "c4e1a901-0015-4b21-8d11-000000000015",
+      "name": "Журнал CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        3120,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Настройки",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Настройки": {
+      "main": [
+        [
+          {
+            "node": "Обращение",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Обращение": {
+      "main": [
+        [
+          {
+            "node": "Время шага 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Время шага 1": {
+      "main": [
+        [
+          {
+            "node": "Классификация",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Классификация": {
+      "main": [
+        [
+          {
+            "node": "Строка журнала 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Строка журнала 1": {
+      "main": [
+        [
+          {
+            "node": "Время шага 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Время шага 2": {
+      "main": [
+        [
+          {
+            "node": "Черновик ответа",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Черновик ответа": {
+      "main": [
+        [
+          {
+            "node": "Строка журнала 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Строка журнала 2": {
+      "main": [
+        [
+          {
+            "node": "Время шага 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Время шага 3": {
+      "main": [
+        [
+          {
+            "node": "Проверка",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Проверка": {
+      "main": [
+        [
+          {
+            "node": "Строка журнала 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Строка журнала 3": {
+      "main": [
+        [
+          {
+            "node": "Сборка журнала",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Сборка журнала": {
+      "main": [
+        [
+          {
+            "node": "Журнал CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
