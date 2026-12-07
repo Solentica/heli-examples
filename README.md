@@ -64,6 +64,7 @@ curl https://getheli.ru/v1/chat/completions \
 | [`cursor/`](cursor) | настройка Cursor через Override OpenAI Base URL |
 | [`google-sheets/`](google-sheets) | пользовательская функция `=ASK()` в Google Таблицах: один ключ Heli из свойств скрипта |
 | [`wb-ozon-reviews-bot/`](wb-ozon-reviews-bot) | черновики ответов на отзывы WB/Ozon через API Heli: локальный скрипт и workflow n8n |
+| [`kvalifikaciya-pisem/`](kvalifikaciya-pisem) | квалификация входящих писем и черновик ответа через API Heli: локальный скрипт и workflow n8n |
 | [`heli-claude-code-setup/`](heli-claude-code-setup) | настройка Claude Code CLI через `POST /v1/messages` (`.env.example`, `setup.sh`, `check-messages.sh`) |
 
 Ключ во всех примерах берётся из переменной окружения `HELI_API_KEY` (см. [`.env.example`](.env.example)). В Google Таблицах — из свойств скрипта (см. [`google-sheets/`](google-sheets)).
