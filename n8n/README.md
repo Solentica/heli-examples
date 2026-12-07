@@ -35,6 +35,8 @@
 
 Черновики ответов на отзывы Wildberries и Ozon: [wb-ozon-reviews-bot/n8n](../wb-ozon-reviews-bot/n8n).
 
+Квалификация входящих писем и черновик ответа: [kvalifikaciya-pisem/n8n](../kvalifikaciya-pisem/n8n).
+
 Три шага на одном ключе и журнал токенов: [multi-model-journal](multi-model-journal).
 
 [Powered by Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n)
