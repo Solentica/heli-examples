@@ -16,4 +16,4 @@ node embeddings.mjs
 Тот же подход подходит для Vercel AI SDK и других библиотек с OpenAI-совместимым клиентом:
 укажите base URL `https://getheli.ru/v1` и ключ `sk-heli-...`.
 
-[Powered by Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=node)
+[Powered by Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=node)

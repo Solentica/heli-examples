@@ -1,12 +1,12 @@
 # Подключение Claude Code к Heli API
 
-Минимальная настройка CLI `claude` для работы через [Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup) — один ключ `sk-heli-…` открывает более 400 моделей из каталога с оплатой в рублях.
+Минимальная настройка CLI `claude` для работы через [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup) — один ключ `sk-heli-…` открывает более 450 моделей, а также модели для изображений, видео, аудио и 3D, без VPN, оплата в рублях.
 
 Это настройка локального CLI через переменные окружения, а не подписка и не кнопка в кабинете.
 
 ## Чеклист: три шага
 
-1. **Получите ключ:** зарегистрируйтесь на [getheli.ru](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup) и скопируйте ключ `sk-heli-…` в кабинете. Ключ выдаётся сразу после регистрации; первые запросы работают после пополнения картой или СБП от 10 ₽ либо по тест-счёту по ИНН от 1 ₽ (при нулевом балансе API возвращает `402`).
+1. **Получите ключ:** зарегистрируйтесь на [getheli.ru](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup) и скопируйте ключ `sk-heli-…` в кабинете. Ключ выдаётся сразу после регистрации; первые запросы работают после пополнения картой или СБП от 10 ₽ либо по тест-счёту по ИНН от 1 ₽ (при нулевом балансе API возвращает `402`).
 2. **Установите Claude Code CLI** (требуется Node.js 18+):
 
 ```bash
@@ -31,7 +31,7 @@ bash ./check-messages.sh --dry-run
 
 ## Переменные окружения
 
-В `.env.example` собраны 4 документированные переменные из [документации Heli по Claude Code](https://getheli.ru/docs/claude-code?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup):
+В `.env.example` собраны 4 документированные переменные из [документации Heli по Claude Code](https://getheli.ru/docs/claude-code?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup):
 
 | Переменная | Значение по умолчанию | Пояснение |
 |------------|-----------------------|-----------|
@@ -40,7 +40,7 @@ bash ./check-messages.sh --dry-run
 | `ANTHROPIC_MODEL` | `deepseek/deepseek-v4-flash` | основная модель из каталога Heli |
 | `ANTHROPIC_DEFAULT_HAIKU_MODEL` | `deepseek/deepseek-v4-flash` | служебная быстрая модель |
 
-Полный список из более 400 моделей — в [каталоге моделей Heli](https://getheli.ru/models?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup).
+Полный список — в [каталоге моделей Heli](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup) (более 450 моделей, а также модели для изображений, видео, аудио и 3D).
 
 ## Проверка через curl
 
@@ -65,7 +65,7 @@ curl -sS https://getheli.ru/v1/messages \
 
 ## Дальше
 
-- [Документация Claude Code в Heli](https://getheli.ru/docs/claude-code?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup)
-- [Для бизнеса (счёт по ИНН и акты)](https://getheli.ru/business?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup)
+- [Документация Claude Code в Heli](https://getheli.ru/docs/claude-code?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup)
+- [Для бизнеса (счёт по ИНН и акты)](https://getheli.ru/business?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup)
 
-[Powered by Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup)
+[Powered by Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup)

@@ -1,6 +1,6 @@
 # Квалификация входящих писем и черновик ответа
 
-Локальный скрипт на Python и workflow n8n: вы кладёте выгрузку входящих писем в CSV, скрипт делает два последовательных запроса через API [Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem) — сначала разбирает письмо в JSON (категория, приоритет, качество лида, следующий шаг, выжимка), затем готовит черновик ответа. Один ключ `sk-heli-…` открывает более 400 моделей, оплата в рублях.
+Локальный скрипт на Python и workflow n8n: вы кладёте выгрузку входящих писем в CSV, скрипт делает два последовательных запроса через API [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem) — сначала разбирает письмо в JSON (категория, приоритет, качество лида, следующий шаг, выжимка), затем готовит черновик ответа. Один ключ `sk-heli-…` открывает более 450 моделей, а также модели для изображений, видео, аудио и 3D, без VPN, оплата в рублях.
 
 Это ваш локальный скрипт, не кнопка в кабинете Heli и не Heli bot. Heli почтовый ящик не читает и не подключает, источник — локальный файл, автоотправки нет. Результат попадает в CRM или к клиенту только после проверки человеком.
 
@@ -8,7 +8,7 @@
 
 ## Чеклист
 
-1. Зарегистрируйтесь на [getheli.ru](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem) (email с подтверждением или Google / Яндекс ID) и скопируйте ключ `sk-heli-…` из кабинета. Ключ сразу после регистрации; первые запросы — после пополнения картой или СБП от 10 ₽ или тест-счёта по ИНН от 1 ₽. Приветственного бонуса нет, без пополнения API вернёт `402`.
+1. Зарегистрируйтесь на [getheli.ru](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem) (email с подтверждением или Google / Яндекс ID) и скопируйте ключ `sk-heli-…` из кабинета. Ключ сразу после регистрации; первые запросы — после пополнения картой или СБП от 10 ₽ или тест-счёта по ИНН от 1 ₽. Приветственного бонуса нет, без пополнения API вернёт `402`.
 2. Скопируйте `.env.example` в `.env` и вставьте ключ. Строка `HELI_BASE_URL=https://getheli.ru/v1` уже заполнена — не меняйте её. Файл `.env` не коммитьте.
 3. Положите выгрузку писем в CSV по образцу `examples/emails.sample.csv`, выполните команды ниже, откройте файл с квалификацией и черновиками, проверьте каждый текст и только потом перенесите данные в CRM или отправьте ответ клиенту сами.
 
@@ -68,11 +68,11 @@ python qualify.py --input examples/emails.sample.csv --output qualified.csv
 
 ## Модель и стоимость
 
-Один ключ открывает более 400 моделей. По умолчанию в шаблоне — [`deepseek/deepseek-v4-flash`](https://getheli.ru/models/deepseek-deepseek-v4-flash?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem), другие слаги — в [каталоге Heli](https://getheli.ru/models?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem).
+Один ключ открывает более 450 моделей, а также модели для изображений, видео, аудио и 3D. По умолчанию в шаблоне — [`deepseek/deepseek-v4-flash`](https://getheli.ru/models/deepseek-deepseek-v4-flash?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem), другие слаги — в [каталоге Heli](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem).
 
-DeepSeek V4 Flash 0423 — 12,5 / 25 ₽ за 1 млн токенов (вход/выход). Проверено: 01.12.2026. Точный расчёт объёма — в [калькуляторе](https://getheli.ru/calculator?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem). Ориентировочная оценка около 0,006 ₽ за два коротких шага не является замером кабинета.
+DeepSeek V4 Flash 0423 — 12,5 / 25 ₽ за 1 млн токенов (вход/выход). Проверено: 01.12.2026. Точный расчёт объёма — в [калькуляторе](https://getheli.ru/calculator?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem). Ориентировочная оценка около 0,006 ₽ за два коротких шага не является замером кабинета.
 
-Документация API: [getheli.ru/docs](https://getheli.ru/docs?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem).
+Документация API: [getheli.ru/docs](https://getheli.ru/docs?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem).
 
 ## Workflow n8n
 
@@ -84,12 +84,12 @@ DeepSeek V4 Flash 0423 — 12,5 / 25 ₽ за 1 млн токенов (вход/
 4. Нода **Пример письма** подставляет вымышленное письмо для быстрого теста. Для своей выгрузки замените её на чтение локального CSV с теми же колонками.
 5. Обе ноды вызывают `POST https://getheli.ru/v1/chat/completions`, результат собирается в CSV. Проверьте файл перед переносом в CRM или ответом клиенту.
 
-Подробнее про настройку n8n: [getheli.ru/docs/n8n](https://getheli.ru/docs/n8n?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem).
+Подробнее про настройку n8n: [getheli.ru/docs/n8n](https://getheli.ru/docs/n8n?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem).
 
 ## Дальше
 
-- [Соберу сам](https://getheli.ru/business?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem) — сценарий на базе API Heli, как этот шаблон.
-- [Без кода](https://getheli.ru/bot?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem) — отдельная страница Heli (это не данный почтовый скрипт).
-- [Под ключ](https://solentica.agency/?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem) — если нужен свой процесс под ваши задачи.
+- [Соберу сам](https://getheli.ru/business?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem) — сценарий на базе API Heli, как этот шаблон.
+- [Без кода](https://getheli.ru/bot?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem) — отдельная страница Heli (это не данный почтовый скрипт).
+- [Под ключ](https://solentica.agency/?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem) — если нужен свой процесс под ваши задачи.
 
-[Powered by Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem)
+[Powered by Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem)

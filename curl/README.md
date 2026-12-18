@@ -18,4 +18,4 @@ export HELI_API_KEY=sk-heli-ВАШ_КЛЮЧ
 Коды ошибок: `401` — неверный или отозванный ключ, `402` — на балансе нет средств.
 `chat.sh` по умолчанию вызывает `deepseek/deepseek-v4-flash`.
 
-[Powered by Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=curl)
+[Powered by Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=curl)

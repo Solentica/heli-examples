@@ -1,0 +1,22 @@
+diff --git a/app/orders.py b/app/orders.py
+index 3b2f1aa..9c0d4ee 100644
+--- a/app/orders.py
++++ b/app/orders.py
+@@ -12,7 +12,7 @@ def create_order(cart, user):
+-    total = sum(item.price for item in cart.items)
++    total = sum(item.price * item.qty for item in cart.items)
+     if total <= 0:
+         raise ValueError("empty cart")
+-    return submit_to_warehouse(cart, user)
++    return submit_to_warehouse(cart, user, priority="normal")
+diff --git a/app/payments.py b/app/payments.py
+index 111aaaa..222bbbb 100644
+--- a/app/payments.py
++++ b/app/payments.py
+@@ -40,6 +40,10 @@ def charge(order_id, amount):
+     resp = http_post(CHARGE_URL, json={"order_id": order_id, "amount": amount})
++    if resp is None:
++        return None
+     if resp.status != 200:
+         logger.error("charge failed", extra={"order_id": order_id})
+     return resp.json()
