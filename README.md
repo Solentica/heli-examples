@@ -109,11 +109,9 @@ curl "$HELI_BASE_URL/chat/completions" \
 | `qwen/qwen3.8-27b` | 6 | 187 |
 | `deepseek/deepseek-v4-flash` | 12,5 | 25 |
 
-<!-- FREE-BLOCK:START (заготовка; публиковать только после мержа PR #462 и ответа 200 от https://getheli.ru/free) -->
 ## Модели за 0 ₽
 
-В каталоге Heli есть модели с суффиксом `:free` и ценой 0 ₽ за вход и выход: например, `google/gemma-4-26b-a4b-it:free` и `z-ai/glm-5.3:free`. Список и лимиты — на странице [бесплатных моделей](https://getheli.ru/free?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=free). В новых шаблонах модель задаётся переменной `HELI_MODEL`, поэтому переключиться на `:free` можно без правки кода: `HELI_MODEL=google/gemma-4-26b-a4b-it:free python ...`.
-<!-- FREE-BLOCK:END -->
+В каталоге Heli доступны 13 бесплатных моделей с суффиксом `:free` и ценой 0 ₽ за вход и выход (например, `google/gemma-4-26b-a4b-it:free` и `z-ai/glm-5.3:free`) — работают из России без VPN. Полный список и лимиты — на странице [бесплатных моделей](https://getheli.ru/free?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=free). В шаблонах `log-triage` и `docs-rag` модель задаётся переменной `HELI_MODEL`, поэтому переключиться на `:free` можно без правки кода: `HELI_MODEL=google/gemma-4-26b-a4b-it:free python ...`.
 
 ## Оплата и баланс
 
@@ -148,7 +146,7 @@ curl "$HELI_BASE_URL/chat/completions" \
 ## Частые вопросы
 
 **Как вызвать API ChatGPT, Claude или DeepSeek из России с оплатой в рублях и без VPN?**
-Получите ключ `sk-heli-...` на getheli.ru, пополните баланс картой РФ или через СБП и отправляйте запросы на `https://getheli.ru/v1/chat/completions` в формате OpenAI (в curl используйте `export HELI_BASE_URL=https://getheli.ru/v1` и `curl "$HELI_BASE_URL/chat/completions"`), укажите модель, например `thinkingmachines/inkling-2-mini`, `deepseek/deepseek-v4-flash` или `anthropic/claude-sonnet-4.6`.
+Получите ключ `sk-heli-...` на getheli.ru, пополните баланс картой РФ или через СБП и отправляйте запросы к `https://getheli.ru/v1` (метод `POST /chat/completions`) в формате OpenAI (в curl используйте `export HELI_BASE_URL=https://getheli.ru/v1` и `curl "$HELI_BASE_URL/chat/completions"`), укажите модель, например `thinkingmachines/inkling-2-mini`, `deepseek/deepseek-v4-flash` или `anthropic/claude-sonnet-4.6`.
 
 **Нужно ли переписывать код под Heli?**
 Нет. Heli совместим с OpenAI API: в SDK меняются только `base_url` и `api_key`.
