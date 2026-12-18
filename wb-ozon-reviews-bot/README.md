@@ -1,6 +1,6 @@
 # Черновики ответов на отзывы Wildberries и Ozon
 
-Локальный скрипт и workflow n8n: вы кладёте выгрузку отзывов в CSV, скрипт готовит короткие черновики ответов через API [Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=register). Один ключ `sk-heli-…` открывает более 400 моделей.
+Локальный скрипт и workflow n8n: вы кладёте выгрузку отзывов в CSV, скрипт готовит короткие черновики ответов через API [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot). Один ключ `sk-heli-…` открывает более 450 моделей, а также модели для изображений, видео, аудио и 3D, без VPN, оплата в рублях.
 
 Это ваш скрипт, не кнопка в кабинете Heli и не Heli bot. Heli не читает отзывы из кабинета Wildberries или Ozon, не подключает магазин и не публикует ответы. На витрину текст попадает только после вашей проверки.
 
@@ -8,7 +8,7 @@
 
 ## Чеклист
 
-1. Зарегистрируйтесь на [getheli.ru](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=register): email с подтверждением или Google / Яндекс ID. Скопируйте ключ `sk-heli-…` из кабинета. Ключ за 30 секунд, быстрый пилот от 1 ₽ или тест-счёт по ИНН. Пополните баланс. Без пополнения API вернёт `402`.
+1. Зарегистрируйтесь на [getheli.ru](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot): email с подтверждением или Google / Яндекс ID. Скопируйте ключ `sk-heli-…` из кабинета. Ключ сразу после регистрации; первые запросы — после пополнения картой или СБП от 10 ₽ или тест-счёта по ИНН от 1 ₽. При нулевом балансе API возвращает `402`.
 2. Скопируйте `.env.example` в `.env` и вставьте ключ. Строка `HELI_BASE_URL=https://getheli.ru/v1` уже заполнена — не меняйте её. Файл `.env` не коммитьте.
 3. Положите свою выгрузку отзывов в CSV по образцу `examples/reviews.sample.csv`, выполните команды ниже, откройте файл с черновиками, проверьте каждый текст и только потом отвечайте покупателю в кабинете WB или Ozon.
 
@@ -17,7 +17,7 @@ cd wb-ozon-reviews-bot
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # вписать HELI_API_KEY, не коммитить .env
-# после пополнения баланса от 1 ₽:
+# после пополнения баланса:
 python reviews.py --input examples/reviews.sample.csv --output replies.csv
 ```
 
@@ -37,7 +37,7 @@ python reviews.py --input examples/reviews.sample.csv --output replies.csv
 
 ## Черновик проверяет человек
 
-Модель не видит кабинет магазина. Поле `order_facts` — единственное место, куда вы сами кладёте проверенные факты: комплектация, срок, что уже сделали. Если в черновике есть скидка, возврат, компенсация, гарантия или срок, которых не было в `order_facts`, колонка `warning` это пометит. Это подсказка, не полная проверка: даже пустое `warning` не заменяет чтение. Отправьте ответ покупателю только после своей правки.
+Модель не видит кабинет магазина. В поле `order_facts` вы сами кладёте проверенные факты: комплектация, срок, что уже сделали. Если в черновике есть скидка, возврат, компенсация, гарантия или срок, которых не было в `order_facts`, колонка `warning` это пометит. Это подсказка, не полная проверка: даже пустое `warning` не заменяет чтение. Отправьте ответ покупателю только после своей правки.
 
 ## Файлы и колонки
 
@@ -59,11 +59,11 @@ python reviews.py --input examples/reviews.sample.csv --output replies.csv
 
 ## Модель и стоимость
 
-Один ключ открывает более 400 моделей. Актуальный список — в [каталоге Heli](https://getheli.ru/models?utm_source=github_examples&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=models). В этом шаблоне по умолчанию [`deepseek/deepseek-v4-flash`](https://getheli.ru/models/deepseek-deepseek-v4-flash?utm_source=github_examples&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=model_card).
+Один ключ открывает более 450 моделей, а также модели для изображений, видео, аудио и 3D. Актуальный список — в [каталоге Heli](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot). В этом шаблоне по умолчанию [`deepseek/deepseek-v4-flash`](https://getheli.ru/models/deepseek-deepseek-v4-flash?utm_source=github&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=model_card).
 
-DeepSeek V4 Flash 0423 — 12,5 / 25 ₽ за 1 млн токенов вход/выход. Проверено: 30.11.2026. Точный расчёт объёма — в [калькуляторе](https://getheli.ru/calculator?utm_source=github_examples&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=calculator).
+DeepSeek V4 Flash 0423 — 12,5 / 25 ₽ за 1 млн токенов вход/выход. Проверено: 30.11.2026. Точный расчёт объёма — в [калькуляторе](https://getheli.ru/calculator?utm_source=github&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=calculator).
 
-Документация API: [getheli.ru/docs](https://getheli.ru/docs?utm_source=github_examples&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=docs).
+Документация API: [getheli.ru/docs](https://getheli.ru/docs?utm_source=github&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=docs).
 
 ## Workflow n8n
 
@@ -75,12 +75,12 @@ DeepSeek V4 Flash 0423 — 12,5 / 25 ₽ за 1 млн токенов вход/�
 4. Нода **Пример отзыва** подставляет одну вымышленную строку, чтобы нажать **Test workflow**. Для своей выгрузки замените её на чтение CSV с теми же колонками, что в `examples/reviews.sample.csv`.
 5. Ответ модели попадает в поле `draft_reply` из `choices[0].message.content`. Проверьте текст и только потом отвечайте покупателю.
 
-Запрос уходит на `POST https://getheli.ru/v1/chat/completions`, модель по умолчанию `deepseek/deepseek-v4-flash`. При нулевом балансе Heli вернёт `402`. Подробнее про ноду: [getheli.ru/docs/n8n](https://getheli.ru/docs/n8n?utm_source=github_examples&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=docs_n8n).
+Запрос уходит на `POST https://getheli.ru/v1/chat/completions`, модель по умолчанию `deepseek/deepseek-v4-flash`. При нулевом балансе Heli вернёт `402`. Подробнее про ноду: [getheli.ru/docs/n8n](https://getheli.ru/docs/n8n?utm_source=github&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=docs_n8n).
 
 ## Дальше
 
-- [Соберу сам](https://getheli.ru/business?utm_source=github_examples&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=cta_self) — сценарий на базе API Heli, как этот шаблон.
-- [Без кода](https://getheli.ru/bot?utm_source=github_examples&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=cta_bot) — отдельная страница Heli. Это не данный скрипт.
-- [Под ключ](https://solentica.agency/?utm_source=github_examples&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=cta_solentica) — если нужен свой процесс, а не пример из репозитория.
+- [Соберу сам](https://getheli.ru/business?utm_source=github&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=cta_self) — сценарий на базе API Heli, как этот шаблон.
+- [Без кода](https://getheli.ru/bot?utm_source=github&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=cta_bot) — отдельная страница Heli. Это не данный скрипт.
+- [Под ключ](https://solentica.agency/?utm_source=github&utm_medium=readme&utm_campaign=wb-ozon-reviews-bot&utm_content=cta_solentica) — если нужен свой процесс, а не пример из репозитория.
 
-[Powered by Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot)
+[Powered by Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot)

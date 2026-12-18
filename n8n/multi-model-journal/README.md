@@ -1,16 +1,16 @@
 # n8n на одном ключе: несколько моделей и журнал расхода
 
-Одна цепочка из трёх шагов и один ключ `sk-heli-…` к более чем 400 моделям. Скрипт и workflow вызывают `POST https://getheli.ru/v1/chat/completions`, а в конце собирают таблицу: какой шаг, какая модель, когда ушёл запрос и сколько токенов пришло в `usage`.
+Одна цепочка из трёх шагов и один ключ `sk-heli-…` к более 450 моделей, а также моделям для изображений, видео, аудио и 3D — без VPN, оплата в рублях. Скрипт и workflow вызывают `POST https://getheli.ru/v1/chat/completions`, а в конце собирают таблицу: какой шаг, какая модель, когда ушёл запрос и сколько токенов пришло в `usage`.
 
 Это ваш сценарий в n8n или локальный скрипт, не кнопка в кабинете Heli.
 
 ## Чеклист
 
-1. Возьмите ключ в кабинете [getheli.ru](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n-multi-model-journal): регистрация по email с подтверждением или через Google / Яндекс ID, затем скопируйте `sk-heli-…`. При нулевом балансе API вернёт `402`.
+1. Возьмите ключ в кабинете [getheli.ru](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n-multi-model-journal): регистрация по email с подтверждением или через Google / Яндекс ID, затем скопируйте `sk-heli-…`. При нулевом балансе API вернёт `402`.
 2. Импортируйте workflow и вставьте ключ в Credentials. Меню workflow → **Import from File** → `multi-model-journal.workflow.json`. Создайте credential **Header Auth**: Name `Authorization`, Value `Bearer sk-heli-ВАШ_КЛЮЧ`. Выберите его в нодах **Классификация**, **Черновик ответа** и **Проверка**. В файле workflow ключа нет.
 3. Запустите workflow (**Test workflow**) и скачайте журнал. Откройте ноду **Журнал CSV**: там файл `journal.csv`. Три строки — по одной на шаг.
 
-Модели лежат в ноде **Настройки**: `MODEL_STEP1`, `MODEL_STEP2`, `MODEL_STEP3`. По умолчанию везде `deepseek/deepseek-v4-flash`. Другой слаг подставьте из [каталога Heli](https://getheli.ru/models?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n-multi-model-journal). В примерах этого репозитория уже есть `deepseek/deepseek-chat`, `openai/gpt-4.1-mini`, `openai/gpt-4.1`, `anthropic/claude-sonnet-4.6` и `google/gemini-2.5-flash`.
+Модели лежат в ноде **Настройки**: `MODEL_STEP1`, `MODEL_STEP2`, `MODEL_STEP3`. По умолчанию везде `deepseek/deepseek-v4-flash`. Другой слаг подставьте из [каталога Heli](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n-multi-model-journal). В примерах этого репозитория уже есть `deepseek/deepseek-chat`, `openai/gpt-4.1-mini`, `openai/gpt-4.1`, `anthropic/claude-sonnet-4.6` и `google/gemma-4-26b-a4b-it`.
 
 Текст обращения — в ноде **Обращение**. Его можно заменить на своё, без персональных данных в файле, который вы коммитите.
 
@@ -32,9 +32,9 @@
 
 Рубли за каждый запрос видны в кабинете Heli: история операций и экспорт CSV. Журнал workflow показывает модель и токены по шагам. Сверяйте его с кабинетом по колонке `время_запроса`.
 
-Цены в рублях за токены — на странице [моделей](https://getheli.ru/models?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n-multi-model-journal). Журнал в этом примере их не вычисляет.
+Цены в рублях за токены — на странице [моделей](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n-multi-model-journal). Журнал в этом примере их не вычисляет.
 
-Лимиты по ключу задаются во вкладке «Лимиты» кабинета. Так написано в [документации n8n](https://getheli.ru/docs/n8n?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n-multi-model-journal).
+Лимиты по ключу задаются во вкладке «Лимиты» кабинета. Так написано в [документации n8n](https://getheli.ru/docs/n8n?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n-multi-model-journal).
 
 ## Локальный скрипт
 
@@ -63,6 +63,6 @@ python journal.py --text "Заказ пришёл без инструкции. �
 
 ## Дальше
 
-[Соберу сам](https://getheli.ru/business?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n-multi-model-journal) — если хотите собрать свою цепочку на API Heli.
+[Соберу сам](https://getheli.ru/business?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n-multi-model-journal) — если хотите собрать свою цепочку на API Heli.
 
-[Powered by Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n-multi-model-journal)
+[Powered by Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n-multi-model-journal)

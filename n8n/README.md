@@ -9,7 +9,7 @@
 3. В поле **Base URL** укажите `https://getheli.ru/v1`. Organization ID оставьте пустым.
 4. В ноде **OpenAI Chat Model** (AI Agent, Basic LLM Chain) или **OpenAI → Message a model** выберите этот credential.
 5. Модель укажите по ID (режим *By ID*). В примерах этого репозитория по умолчанию `deepseek/deepseek-v4-flash`.
-   Другие слаги, например `openai/gpt-4.1-mini` или `anthropic/claude-sonnet-4.6`, сверьте на [getheli.ru/models](https://getheli.ru/models?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n).
+   Другие слаги, например `openai/gpt-4.1-mini` или `anthropic/claude-sonnet-4.6`, сверьте на [getheli.ru/models](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n).
 
 Поле Base URL есть в OpenAI credential в актуальных версиях n8n. Если в вашей версии его нет, используйте способ 2.
 
@@ -39,4 +39,4 @@
 
 Три шага на одном ключе и журнал токенов: [multi-model-journal](multi-model-journal).
 
-[Powered by Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n)
+[Powered by Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=n8n)

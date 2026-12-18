@@ -17,7 +17,7 @@ export HELI_API_KEY=sk-heli-ВАШ_КЛЮЧ
 | [errors.py](errors.py) | обработка 401 и 402 | — |
 
 По умолчанию `chat.py` и `errors.py` вызывают `deepseek/deepseek-v4-flash`. Другой слаг: `HELI_MODEL=openai/gpt-4.1-mini python chat.py`.
-Слаги и цены в рублях — на [getheli.ru/models](https://getheli.ru/models?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=python).
+Слаги и цены в рублях — на [getheli.ru/models](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=python).
 
 Если ваш код уже читает `OPENAI_API_KEY` и `OPENAI_BASE_URL`, можно ничего не менять в коде:
 
@@ -26,4 +26,4 @@ export OPENAI_API_KEY=sk-heli-ВАШ_КЛЮЧ
 export OPENAI_BASE_URL=https://getheli.ru/v1
 ```
 
-[Powered by Heli](https://getheli.ru?utm_source=github_examples&utm_medium=readme&utm_campaign=heli-examples&utm_content=python)
+[Powered by Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=python)
