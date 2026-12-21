@@ -71,6 +71,7 @@ curl "$HELI_BASE_URL/chat/completions" \
 | [`heli-claude-code-setup/`](heli-claude-code-setup) | настройка Claude Code CLI через `POST /v1/messages` (`.env.example`, `setup.sh`, `check-messages.sh`) |
 | [`log-triage/`](log-triage) | разбор логов и `git diff` в JSON с оценкой стоимости в рублях |
 | [`docs-rag/`](docs-rag) | локальный RAG по папке `.md`/`.txt` без внешней векторной БД |
+| [`video-api/`](video-api) | Video API: оценка стоимости, `max_cost_rub`, опрос статуса, скачивание MP4 (Python CLI и curl) |
 
 Ключ во всех примерах берётся из переменной окружения `HELI_API_KEY` (см. [`.env.example`](.env.example)). В Google Таблицах — из свойств скрипта (см. [`google-sheets/`](google-sheets)).
 
@@ -86,6 +87,10 @@ curl "$HELI_BASE_URL/chat/completions" \
 | `POST /v1/audio/transcriptions` | расшифровка аудио (`whisper-1`) |
 | `POST /v1/audio/speech` | синтез речи (алиасы `tts-1`, `tts-1-hd`) |
 | `POST /v1/ocr` | OCR, совместимый с Mistral OCR (`mistral-ocr-latest`) |
+| `POST /v1/videos/estimate` | оценка стоимости видео в рублях до запуска |
+| `POST /v1/videos` | постановка задачи генерации видео |
+| `GET /v1/videos/{id}` | статус задачи; после `completed` — URL MP4 в `content_url` |
+| `POST /v1/videos/{id}/cancel` | отмена активной задачи |
 
 ## Модели
 
@@ -100,18 +105,27 @@ curl "$HELI_BASE_URL/chat/completions" \
 
 ## Недорогие модели для примеров
 
-Цены за 1 млн токенов (вход / выход), проверено 18.12.2026 по `getheli.ru/models.json`:
+Цены за 1 млн токенов (вход / выход), проверено 21.12.2026 по `getheli.ru/models.json`:
 
 | Модель | Вход, ₽ | Выход, ₽ |
 |--------|---------|----------|
 | `thinkingmachines/inkling-2-mini` | 3,5 | 14 |
-| `google/gemma-4-26b-a4b-it` | 5 | 17 |
-| `qwen/qwen3.8-27b` | 6 | 187 |
+| `google/gemma-4-26b-a4b-it` | 10,5 | 31,5 |
+| `qwen/qwen3.8-27b` | 8,5 | 271,5 |
 | `deepseek/deepseek-v4-flash` | 12,5 | 25 |
 
 ## Модели за 0 ₽
 
-В каталоге Heli доступны 13 бесплатных моделей с суффиксом `:free` и ценой 0 ₽ за вход и выход (например, `google/gemma-4-26b-a4b-it:free` и `z-ai/glm-5.3:free`) — работают из России без VPN. Полный список и лимиты — на странице [бесплатных моделей](https://getheli.ru/free?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=free). В шаблонах `log-triage` и `docs-rag` модель задаётся переменной `HELI_MODEL`, поэтому переключиться на `:free` можно без правки кода: `HELI_MODEL=google/gemma-4-26b-a4b-it:free python ...`.
+В каталоге Heli доступны 14 бесплатных моделей с суффиксом `:free` и ценой 0 ₽ за вход и выход (например, `google/gemma-4-26b-a4b-it:free` и `z-ai/glm-5.3:free`) — работают из России без VPN. Полный список и лимиты — на странице [бесплатных моделей](https://getheli.ru/free?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=free). В шаблонах `log-triage` и `docs-rag` модель задаётся переменной `HELI_MODEL`, поэтому переключиться на `:free` можно без правки кода: `HELI_MODEL=google/gemma-4-26b-a4b-it:free python ...`.
+
+## Веб-студия без кода
+
+Перед интеграцией по API можно проверить промпты в браузере: расчёт стоимости до запуска и скачивание результата без написания кода.
+
+- [Веб-студия видео](https://getheli.ru/app/playground?tab=video&utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) — PixVerse V6, Veo 3.1, Kling, Grok, Wan, Seedance; длительность, разрешение, MP4 в браузере.
+- [Веб-студия изображений](https://getheli.ru/app/playground?tab=images&utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) — генерация изображений по промпту с предпросмотром цены.
+
+Шаблон с CLI и curl: [`video-api/`](video-api).
 
 ## Оплата и баланс
 
@@ -170,10 +184,10 @@ API вернёт `402`, долг не образуется. После попо�
 
 - **Base URL:** `https://getheli.ru/v1`
 - **Auth:** `Authorization: Bearer sk-heli-...`
-- **Endpoints:** chat completions (with streaming), messages (native Anthropic Messages for Claude Code), responses (OpenAI-compatible Responses API), models, embeddings, audio transcriptions (Whisper), speech, OCR (Mistral OCR compatible)
+- **Endpoints:** chat completions (with streaming), messages (native Anthropic Messages for Claude Code), responses (OpenAI-compatible Responses API), models, embeddings, audio transcriptions (Whisper), speech, OCR (Mistral OCR compatible), videos (estimate, create, poll, cancel, MP4 download)
 - **Models:** `provider/model` slugs. Default in new examples: `thinkingmachines/inkling-2-mini`. Also `deepseek/deepseek-v4-flash`, `openai/gpt-4.1-mini`, `anthropic/claude-sonnet-4.6`. Catalog and prices: [getheli.ru/models](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)
 - **Payments:** Russian bank cards, SBP, USDT, invoices for companies. Prepaid, pay-as-you-go, no subscription; `402` when the balance is zero. Key right after sign-up; first requests after topping up from 10 ₽ by card or SBP or from 1 ₽ via a test invoice by tax ID.
-- **Usage:** drop-in replacement for the official OpenAI SDKs, LangChain, n8n and Cursor: change `base_url` and the API key. See [`python/`](python), [`node/`](node), [`curl/`](curl), [`langchain/`](langchain), [`n8n/`](n8n), [`n8n/multi-model-journal/`](n8n/multi-model-journal), [`cursor/`](cursor), [`google-sheets/`](google-sheets), [`wb-ozon-reviews-bot/`](wb-ozon-reviews-bot), [`log-triage/`](log-triage), [`docs-rag/`](docs-rag).
+- **Usage:** drop-in replacement for the official OpenAI SDKs, LangChain, n8n and Cursor: change `base_url` and the API key. See [`python/`](python), [`node/`](node), [`curl/`](curl), [`langchain/`](langchain), [`n8n/`](n8n), [`n8n/multi-model-journal/`](n8n/multi-model-journal), [`cursor/`](cursor), [`google-sheets/`](google-sheets), [`wb-ozon-reviews-bot/`](wb-ozon-reviews-bot), [`log-triage/`](log-triage), [`docs-rag/`](docs-rag), [`video-api/`](video-api).
 
 [Powered by Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)
 
