@@ -72,6 +72,7 @@ curl "$HELI_BASE_URL/chat/completions" \
 | [`log-triage/`](log-triage) | разбор логов и `git diff` в JSON с оценкой стоимости в рублях |
 | [`docs-rag/`](docs-rag) | локальный RAG по папке `.md`/`.txt` без внешней векторной БД |
 | [`video-api/`](video-api) | Video API: оценка стоимости, `max_cost_rub`, опрос статуса, скачивание MP4 (Python CLI и curl) |
+| [`telegram-bot/`](telegram-bot) | Telegram-бот на aiogram 3 с диалогом через chat completions API Heli |
 
 Ключ во всех примерах берётся из переменной окружения `HELI_API_KEY` (см. [`.env.example`](.env.example)). В Google Таблицах — из свойств скрипта (см. [`google-sheets/`](google-sheets)).
 
@@ -116,7 +117,7 @@ curl "$HELI_BASE_URL/chat/completions" \
 
 ## Модели за 0 ₽
 
-В каталоге Heli доступны 14 бесплатных моделей с суффиксом `:free` и ценой 0 ₽ за вход и выход (например, `google/gemma-4-26b-a4b-it:free` и `z-ai/glm-5.3:free`) — работают из России без VPN. Полный список и лимиты — на странице [бесплатных моделей](https://getheli.ru/free?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=free). В шаблонах `log-triage` и `docs-rag` модель задаётся переменной `HELI_MODEL`, поэтому переключиться на `:free` можно без правки кода: `HELI_MODEL=google/gemma-4-26b-a4b-it:free python ...`.
+В каталоге Heli доступны 14 бесплатных моделей с суффиксом `:free` и ценой 0 ₽ за вход и выход (например, `google/gemma-4-26b-a4b-it:free` и `z-ai/glm-5.3:free`) — работают из России без VPN. Полный список и лимиты — на странице [бесплатных моделей](https://getheli.ru/free?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=free). В шаблонах `log-triage`, `docs-rag` и `telegram-bot/` модель задаётся переменной `HELI_MODEL`, поэтому переключиться на `:free` можно без правки кода: `HELI_MODEL=google/gemma-4-26b-a4b-it:free python ...`. В `telegram-bot/` по умолчанию уже указана `google/gemma-4-26b-a4b-it:free`.
 
 ## Веб-студия без кода
 
