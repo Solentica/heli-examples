@@ -1,6 +1,6 @@
 # Telegram-бот с диалогом через API Heli
 
-Рабочий шаблон бота на [aiogram](https://docs.aiogram.dev/) 3 и официальном Python SDK OpenAI (`AsyncOpenAI`) с base URL Heli. Один ключ `sk-heli-…` даёт доступ к [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=telegram-bot) — более 1 300 моделей, а также модели для изображений, видео, аудио и 3D, из России без VPN, оплата в рублях.
+Рабочий шаблон бота на [aiogram](https://docs.aiogram.dev/) 3 и официальном Python SDK OpenAI (`AsyncOpenAI`) с base URL Heli. Один ключ `sk-heli-…` даёт доступ к [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=telegram-bot) — более 1 500 моделей, а также модели для изображений, видео, аудио и 3D, из России без VPN, оплата в рублях.
 
 По умолчанию используется модель `google/gemma-4-26b-a4b-it:free` (0 ₽ за вход и выход): она работает при балансе 0 ₽ после подтверждения email. Лимиты для `:free`: 10 запросов в минуту и 100 запросов в день. Альтернатива с суффиксом `:free` — `z-ai/glm-5.3:free` (задаётся через `HELI_MODEL`). Платные модели подключаются тем же ключом; для них нужно пополнение картой или СБП от 100 ₽ или по счёту для ИП и юрлиц от 1 000 ₽ — при нулевом балансе API вернёт `402`.
 

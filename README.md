@@ -1,6 +1,6 @@
 # Heli API Examples — OpenAI-совместимый API с оплатой в рублях, без VPN
 
-Примеры кода и настройки интеграций для [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) — OpenAI-совместимого API к более 1 300 моделей, а также модели для изображений, видео, аудио и 3D. Один ключ `sk-heli-...`, base URL `https://getheli.ru/v1`, оплата в рублях: картой российского банка, через СБП или по счёту для ИП и ООО. Модели ChatGPT (OpenAI), Claude (Anthropic), Gemini, DeepSeek и другие доступны из России без VPN.
+Примеры кода и настройки интеграций для [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) — OpenAI-совместимого API к более 1 500 моделей, а также модели для изображений, видео, аудио и 3D. Один ключ `sk-heli-...`, base URL `https://getheli.ru/v1`, оплата в рублях: картой российского банка, через СБП или по счёту для ИП и ООО. Модели ChatGPT (OpenAI), Claude (Anthropic), Gemini, DeepSeek и другие доступны из России без VPN.
 
 Для подключения достаточно заменить base URL на `https://getheli.ru/v1` и подставить ключ Heli. Код на официальных SDK OpenAI, LangChain, n8n и Cursor продолжает работать без переписывания.
 
@@ -182,7 +182,7 @@ API вернёт `402`, долг не образуется. После попо�
 
 ## English
 
-**Heli** ([getheli.ru](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)) is an OpenAI-compatible API for more than 1,300 models, plus models for images, video, audio and 3D, with payments in Russian rubles and no VPN required. This repository contains minimal working examples.
+**Heli** ([getheli.ru](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)) is an OpenAI-compatible API for more than 1,500 models, plus models for images, video, audio and 3D, with payments in Russian rubles and no VPN required. This repository contains minimal working examples.
 
 - **Base URL:** `https://getheli.ru/v1`
 - **Auth:** `Authorization: Bearer sk-heli-...`

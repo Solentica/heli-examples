@@ -1,6 +1,6 @@
 # Квалификация входящих писем и черновик ответа
 
-Локальный скрипт на Python и workflow n8n: вы кладёте выгрузку входящих писем в CSV, скрипт делает два последовательных запроса через API [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem) — сначала разбирает письмо в JSON (категория, приоритет, качество лида, следующий шаг, выжимка), затем готовит черновик ответа. Один ключ `sk-heli-…` открывает более 1 300 моделей, а также модели для изображений, видео, аудио и 3D, без VPN, оплата в рублях.
+Локальный скрипт на Python и workflow n8n: вы кладёте выгрузку входящих писем в CSV, скрипт делает два последовательных запроса через API [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem) — сначала разбирает письмо в JSON (категория, приоритет, качество лида, следующий шаг, выжимка), затем готовит черновик ответа. Один ключ `sk-heli-…` открывает более 1 500 моделей, а также модели для изображений, видео, аудио и 3D, без VPN, оплата в рублях.
 
 Это ваш локальный скрипт, не кнопка в кабинете Heli и не Heli bot. Heli почтовый ящик не читает и не подключает, источник — локальный файл, автоотправки нет. Результат попадает в CRM или к клиенту только после проверки человеком.
 
@@ -68,7 +68,7 @@ python qualify.py --input examples/emails.sample.csv --output qualified.csv
 
 ## Модель и стоимость
 
-Один ключ открывает более 1 300 моделей, а также модели для изображений, видео, аудио и 3D. По умолчанию в шаблоне — [`deepseek/deepseek-v4-flash`](https://getheli.ru/models/deepseek-deepseek-v4-flash?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem), другие слаги — в [каталоге Heli](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem).
+Один ключ открывает более 1 500 моделей, а также модели для изображений, видео, аудио и 3D. По умолчанию в шаблоне — [`deepseek/deepseek-v4-flash`](https://getheli.ru/models/deepseek-deepseek-v4-flash?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem), другие слаги — в [каталоге Heli](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem).
 
 DeepSeek V4 Flash 0423 — 12,5 / 25 ₽ за 1 млн токенов (вход/выход). Проверено: 01.12.2026. Точный расчёт объёма — в [калькуляторе](https://getheli.ru/calculator?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem). Ориентировочная оценка около 0,006 ₽ за два коротких шага не является замером кабинета.
 

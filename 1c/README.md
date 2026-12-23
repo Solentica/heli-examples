@@ -6,7 +6,7 @@
 
 **152-ФЗ:** не отправляйте в API персональные данные клиентов (ФИО, телефон, email, адрес и т. п.) без правового основания и соблюдения требований Федерального закона № 152-ФЗ. Перед продакшеном согласуйте обработку с юристом и ИБ.
 
-Один ключ `sk-heli-…` открывает [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=1c) — более 1 300 моделей, а также модели для изображений, видео, аудио и 3D, из России без VPN, оплата в рублях. Base URL API: `https://getheli.ru/v1` (метод `POST /chat/completions`).
+Один ключ `sk-heli-…` открывает [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=1c) — более 1 500 моделей, а также модели для изображений, видео, аудио и 3D, из России без VPN, оплата в рублях. Base URL API: `https://getheli.ru/v1` (метод `POST /chat/completions`).
 
 По умолчанию в коде — модель `google/gemma-4-26b-a4b-it:free` (**0 ₽** за вход и выход после подтверждения email). Лимиты для `:free`: **10 запросов в минуту** и **100 запросов в день**. В каталоге **14 бесплатных моделей** с суффиксом `:free` — список на [странице бесплатных моделей](https://getheli.ru/free?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=1c). Для платных моделей нужно пополнение картой или СБП **от 100 ₽**, по счёту для ИП и юрлиц **от 1 000 ₽** или USDT **от 1 000 ₽** — см. [оплату в рублях](https://getheli.ru/docs/payment?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=1c).
 
