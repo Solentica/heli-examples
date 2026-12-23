@@ -2,6 +2,8 @@
 
 Локальный скрипт и workflow n8n: вы кладёте выгрузку отзывов в CSV, скрипт готовит короткие черновики ответов через API [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot). Один ключ `sk-heli-…` открывает более 1 500 моделей, а также модели для изображений, видео, аудио и 3D, без VPN, оплата в рублях.
 
+Описание шаблона на сайте: [страница шаблона](https://getheli.ru/templates/wb-ozon-otzyvy?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot).
+
 Это ваш скрипт, не кнопка в кабинете Heli и не Heli bot. Heli не читает отзывы из кабинета Wildberries или Ozon, не подключает магазин и не публикует ответы. На витрину текст попадает только после вашей проверки.
 
 ИИ ошибается и додумывает. Скидку, возврат, срок или факт, которых не было в отзыве и в ваших проверенных данных, в ответ покупателю переносить нельзя.
@@ -61,7 +63,7 @@ python reviews.py --input examples/reviews.sample.csv --output replies.csv
 
 Один ключ открывает более 1 500 моделей, а также модели для изображений, видео, аудио и 3D. Актуальный список — в [каталоге Heli](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot). В этом шаблоне по умолчанию [`deepseek/deepseek-v4-flash`](https://getheli.ru/models/deepseek-deepseek-v4-flash?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot).
 
-DeepSeek V4 Flash 0423 — **11,5 / 22,5 ₽** за 1 млн токенов вход/выход. Проверено: 23.12.2026. Точный расчёт объёма — в [калькуляторе](https://getheli.ru/calculator?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot).
+DeepSeek V4 Flash 0423 — **11,5 / 22,5 ₽** за 1 млн токенов вход/выход. Проверено: 23.12.2026. Точный расчёт объёма — в [калькуляторе](https://getheli.ru/calculator?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot). Сравнение затрат на большую выгрузку: [Сколько стоит обработать 1000 карточек WB и Ozon нейросетью: цены в ₽](https://getheli.ru/blog/stoimost-ii-1000-kartochek-wb-ozon-2026?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot).
 
 ## Запуск за 0 ₽ на моделях `:free`
 

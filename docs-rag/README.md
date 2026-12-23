@@ -2,6 +2,8 @@
 
 Минимальный RAG без внешней векторной БД: индекс в JSON, поиск фрагментов по косинусной близости в чистом Python, ответ модели строго по найденным `.md` и `.txt`. [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=docs-rag) — более 1 500 моделей, а также модели для изображений, видео, аудио и 3D, OpenAI-совместимый API, без VPN, оплата в рублях.
 
+Описание шаблона на сайте: [страница шаблона](https://getheli.ru/templates/docs-rag?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=docs-rag).
+
 Ключ сразу после регистрации; первые запросы — после пополнения картой или СБП от 10 ₽ или тест-счёта по ИНН от 1 ₽. При нулевом балансе API возвращает `402`.
 
 ## Быстрый старт
