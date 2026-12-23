@@ -1,6 +1,6 @@
 # Cursor + Heli: Override OpenAI Base URL
 
-Heli подключается к Cursor вместо OpenAI: тот же протокол, более 450 моделей, а также модели для изображений, видео, аудио и 3D, оплата в рублях, без VPN.
+Heli подключается к Cursor вместо OpenAI: тот же протокол, более 1 300 моделей, а также модели для изображений, видео, аудио и 3D, оплата в рублях, без VPN.
 
 1. Получите ключ на [getheli.ru](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=cursor): «Создать аккаунт», затем скопируйте `sk-heli-...` из кабинета.
 2. В Cursor откройте **Settings → Models** (раздел API Keys).

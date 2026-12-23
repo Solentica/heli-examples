@@ -1,6 +1,6 @@
 # Google Таблицы + Heli: функция `=ASK()`
 
-Пользовательская функция для ячейки Google Таблиц. Один ключ `sk-heli-…` открывает более 450 моделей, а также модели для изображений, видео, аудио и 3D — без VPN, оплата в рублях. Формула отправляет `https://getheli.ru/v1` (метод `POST /chat/completions`) и возвращает только текст из `choices[0].message.content`.
+Пользовательская функция для ячейки Google Таблиц. Один ключ `sk-heli-…` открывает более 1 300 моделей, а также модели для изображений, видео, аудио и 3D — без VPN, оплата в рублях. Формула отправляет `https://getheli.ru/v1` (метод `POST /chat/completions`) и возвращает только текст из `choices[0].message.content`.
 
 Ключ в код и в ячейки не кладётся: его читают из свойства скрипта `HELI_API_KEY`.
 
@@ -25,13 +25,13 @@
 
 Без второго аргумента запрос идёт на `deepseek/deepseek-v4-flash`. Другой слаг берите из [каталога Heli](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=google-sheets-ask). В примерах этого репозитория уже есть `deepseek/deepseek-chat`, `openai/gpt-4.1-mini`, `openai/gpt-4.1`, `anthropic/claude-sonnet-4.6` и `google/gemma-4-26b-a4b-it`.
 
-После подтверждения email можно проверить формулу за 0 ₽ без пополнения баланса: укажите любую из 13 моделей с суффиксом `:free` из [бесплатных моделей Heli](https://getheli.ru/free?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=google-sheets-ask), например `=ASK(A2; "google/gemma-4-26b-a4b-it:free")`.
+После подтверждения email можно проверить формулу за 0 ₽ без пополнения баланса: укажите любую из 14 моделей с суффиксом `:free` из [бесплатных моделей Heli](https://getheli.ru/free?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=google-sheets-ask), например `=ASK(A2; "google/gemma-4-26b-a4b-it:free")`.
 
 | Формула | Поведение |
 |---------|-----------|
 | `=ASK("Кратко объясни VLOOKUP")` | модель по умолчанию `deepseek/deepseek-v4-flash` |
 | `=ASK(A1; "deepseek/deepseek-chat")` | тот же запрос, другая модель из каталога |
-| `=ASK(A2; "google/gemma-4-26b-a4b-it:free")` | тест за 0 ₽, одна из 13 моделей `:free` |
+| `=ASK(A2; "google/gemma-4-26b-a4b-it:free")` | тест за 0 ₽, одна из 14 моделей `:free` |
 
 В русской локали Google Таблиц аргументы часто разделяют точкой с запятой:
 
