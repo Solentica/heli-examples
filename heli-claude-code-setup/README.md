@@ -1,6 +1,6 @@
 # Подключение Claude Code к Heli API
 
-Минимальная настройка CLI `claude` для работы через [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup) — один ключ `sk-heli-…` открывает более 1 300 моделей, а также модели для изображений, видео, аудио и 3D, без VPN, оплата в рублях.
+Минимальная настройка CLI `claude` для работы через [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup) — один ключ `sk-heli-…` открывает более 1 500 моделей, а также модели для изображений, видео, аудио и 3D, без VPN, оплата в рублях.
 
 Это настройка локального CLI через переменные окружения, а не подписка и не кнопка в кабинете.
 
@@ -40,7 +40,7 @@ bash ./check-messages.sh --dry-run
 | `ANTHROPIC_MODEL` | `deepseek/deepseek-v4-flash` | основная модель из каталога Heli |
 | `ANTHROPIC_DEFAULT_HAIKU_MODEL` | `deepseek/deepseek-v4-flash` | служебная быстрая модель |
 
-Полный список — в [каталоге моделей Heli](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup) (более 1 300 моделей, а также модели для изображений, видео, аудио и 3D).
+Полный список — в [каталоге моделей Heli](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup) (более 1 500 моделей, а также модели для изображений, видео, аудио и 3D).
 
 ## Проверка через curl
 

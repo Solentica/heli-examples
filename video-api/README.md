@@ -1,6 +1,6 @@
 # Генерация видео по API (Video API Heli)
 
-Шаблон на Python и примеры curl: оценка стоимости до запуска (`POST /videos/estimate`), жёсткий потолок в рублях (`max_cost_rub`), создание задачи (`POST /videos`), опрос статуса (`GET /videos/{id}`), отмена и скачивание MP4 по `content_url`. Один ключ `sk-heli-…` открывает [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=video-api) — более 1 300 моделей, а также модели для изображений, видео, аудио и 3D, без VPN, оплата в рублях.
+Шаблон на Python и примеры curl: оценка стоимости до запуска (`POST /videos/estimate`), жёсткий потолок в рублях (`max_cost_rub`), создание задачи (`POST /videos`), опрос статуса (`GET /videos/{id}`), отмена и скачивание MP4 по `content_url`. Один ключ `sk-heli-…` открывает [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=video-api) — более 1 500 моделей, а также модели для изображений, видео, аудио и 3D, без VPN, оплата в рублях.
 
 **Без кода в браузере:** перед интеграцией удобно проверить промпты в [веб-студии видео без кода](https://getheli.ru/app/playground?tab=video&utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=video-api) (PixVerse V6, Veo 3.1, Kling, Grok, Wan, Seedance — выбор длительности и разрешения, расчёт цены до запуска и скачивание MP4 прямо в браузере).
 

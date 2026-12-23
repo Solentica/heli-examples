@@ -1,6 +1,6 @@
 # Черновики ответов на отзывы Wildberries и Ozon
 
-Локальный скрипт и workflow n8n: вы кладёте выгрузку отзывов в CSV, скрипт готовит короткие черновики ответов через API [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot). Один ключ `sk-heli-…` открывает более 1 300 моделей, а также модели для изображений, видео, аудио и 3D, без VPN, оплата в рублях.
+Локальный скрипт и workflow n8n: вы кладёте выгрузку отзывов в CSV, скрипт готовит короткие черновики ответов через API [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot). Один ключ `sk-heli-…` открывает более 1 500 моделей, а также модели для изображений, видео, аудио и 3D, без VPN, оплата в рублях.
 
 Это ваш скрипт, не кнопка в кабинете Heli и не Heli bot. Heli не читает отзывы из кабинета Wildberries или Ozon, не подключает магазин и не публикует ответы. На витрину текст попадает только после вашей проверки.
 
@@ -59,7 +59,7 @@ python reviews.py --input examples/reviews.sample.csv --output replies.csv
 
 ## Модель и стоимость
 
-Один ключ открывает более 1 300 моделей, а также модели для изображений, видео, аудио и 3D. Актуальный список — в [каталоге Heli](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot). В этом шаблоне по умолчанию [`deepseek/deepseek-v4-flash`](https://getheli.ru/models/deepseek-deepseek-v4-flash?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot).
+Один ключ открывает более 1 500 моделей, а также модели для изображений, видео, аудио и 3D. Актуальный список — в [каталоге Heli](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot). В этом шаблоне по умолчанию [`deepseek/deepseek-v4-flash`](https://getheli.ru/models/deepseek-deepseek-v4-flash?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot).
 
 DeepSeek V4 Flash 0423 — **11,5 / 22,5 ₽** за 1 млн токенов вход/выход. Проверено: 23.12.2026. Точный расчёт объёма — в [калькуляторе](https://getheli.ru/calculator?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=wb-ozon-reviews-bot).
 
