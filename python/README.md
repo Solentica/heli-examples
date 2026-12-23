@@ -1,6 +1,6 @@
 # Python: OpenAI SDK + Heli
 
-Официальный пакет `openai` работает с Heli без изменений — меняются только `base_url` и ключ.
+Официальный пакет `openai` работает с Heli без изменений — меняются только `base_url` и ключ; запросы к API идут из России без VPN.
 
 ```bash
 pip install -r requirements.txt

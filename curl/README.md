@@ -1,5 +1,7 @@
 # curl: Heli API без SDK
 
+Примеры запросов к OpenAI-совместимому API Heli из России без VPN — без установки SDK, только `curl` и shell-скрипты.
+
 ```bash
 export HELI_API_KEY=sk-heli-ВАШ_КЛЮЧ
 ./chat.sh
