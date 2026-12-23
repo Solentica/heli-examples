@@ -2,6 +2,8 @@
 
 Пользовательская функция для ячейки Google Таблиц. Один ключ `sk-heli-…` открывает более 1 500 моделей, а также модели для изображений, видео, аудио и 3D — без VPN, оплата в рублях. Формула отправляет `https://getheli.ru/v1` (метод `POST /chat/completions`) и возвращает только текст из `choices[0].message.content`.
 
+Описание шаблона на сайте: [страница шаблона](https://getheli.ru/templates/google-sheets?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=google-sheets-ask).
+
 Ключ в код и в ячейки не кладётся: его читают из свойства скрипта `HELI_API_KEY`.
 
 ## Чеклист

@@ -2,6 +2,8 @@
 
 Минимальная настройка CLI `claude` для работы через [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup) — один ключ `sk-heli-…` открывает более 1 500 моделей, а также модели для изображений, видео, аудио и 3D, без VPN, оплата в рублях.
 
+Описание шаблона на сайте: [страница шаблона](https://getheli.ru/templates/claude-code-setup?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup).
+
 Это настройка локального CLI через переменные окружения, а не подписка и не кнопка в кабинете.
 
 ## Чеклист: три шага

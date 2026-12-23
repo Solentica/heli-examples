@@ -56,6 +56,8 @@ curl "$HELI_BASE_URL/chat/completions" \
 
 ## Примеры в репозитории
 
+Краткие описания шаблонов на сайте: [каталог шаблонов Heli](https://getheli.ru/templates?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root).
+
 | Папка | Что внутри |
 |-------|------------|
 | [`python/`](python) | OpenAI SDK: chat, streaming, embeddings, Whisper, список моделей, обработка 401/402 |
@@ -65,15 +67,15 @@ curl "$HELI_BASE_URL/chat/completions" \
 | [`n8n/`](n8n) | нода OpenAI с Base URL Heli и готовый workflow на HTTP Request |
 | [`n8n/multi-model-journal/`](n8n/multi-model-journal) | три шага на разных моделях через один ключ Heli и журнал токенов: workflow n8n и скрипт Python |
 | [`cursor/`](cursor) | настройка Cursor через Override OpenAI Base URL |
-| [`google-sheets/`](google-sheets) | пользовательская функция `=ASK()` в Google Таблицах: один ключ Heli из свойств скрипта |
-| [`wb-ozon-reviews-bot/`](wb-ozon-reviews-bot) | черновики ответов на отзывы WB/Ozon через API Heli: локальный скрипт и workflow n8n |
-| [`kvalifikaciya-pisem/`](kvalifikaciya-pisem) | квалификация входящих писем и черновик ответа через API Heli: локальный скрипт и workflow n8n |
-| [`heli-claude-code-setup/`](heli-claude-code-setup) | настройка Claude Code CLI через `POST /v1/messages` (`.env.example`, `setup.sh`, `check-messages.sh`) |
-| [`log-triage/`](log-triage) | разбор логов и `git diff` в JSON с оценкой стоимости в рублях |
-| [`docs-rag/`](docs-rag) | локальный RAG по папке `.md`/`.txt` без внешней векторной БД |
-| [`video-api/`](video-api) | Video API: оценка стоимости, `max_cost_rub`, опрос статуса, скачивание MP4 (Python CLI и curl) |
-| [`telegram-bot/`](telegram-bot) | Telegram-бот на aiogram 3 с диалогом через chat completions API Heli |
-| [`1c/`](1c) | внешняя обработка 1С:Предприятие 8.3 (BSL): черновик ответа клиенту через API Heli; код не проверялся на живой платформе 1С |
+| [`google-sheets/`](google-sheets) | пользовательская функция `=ASK()` в Google Таблицах: один ключ Heli из свойств скрипта — [страница шаблона](https://getheli.ru/templates/google-sheets?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) |
+| [`wb-ozon-reviews-bot/`](wb-ozon-reviews-bot) | черновики ответов на отзывы WB/Ozon через API Heli: локальный скрипт и workflow n8n — [страница шаблона](https://getheli.ru/templates/wb-ozon-otzyvy?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) |
+| [`kvalifikaciya-pisem/`](kvalifikaciya-pisem) | квалификация входящих писем и черновик ответа через API Heli: локальный скрипт и workflow n8n — [страница шаблона](https://getheli.ru/templates/kvalifikaciya-pisem?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) |
+| [`heli-claude-code-setup/`](heli-claude-code-setup) | настройка Claude Code CLI через `POST /v1/messages` (`.env.example`, `setup.sh`, `check-messages.sh`) — [страница шаблона](https://getheli.ru/templates/claude-code-setup?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) |
+| [`log-triage/`](log-triage) | разбор логов и `git diff` в JSON с оценкой стоимости в рублях — [страница шаблона](https://getheli.ru/templates/log-triage?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) |
+| [`docs-rag/`](docs-rag) | локальный RAG по папке `.md`/`.txt` без внешней векторной БД — [страница шаблона](https://getheli.ru/templates/docs-rag?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) |
+| [`video-api/`](video-api) | Video API: оценка стоимости, `max_cost_rub`, опрос статуса, скачивание MP4 (Python CLI и curl) — [страница шаблона](https://getheli.ru/templates/video-api?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) |
+| [`telegram-bot/`](telegram-bot) | Telegram-бот на aiogram 3 с диалогом через chat completions API Heli — [страница шаблона](https://getheli.ru/templates/telegram-bot?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) |
+| [`1c/`](1c) | внешняя обработка 1С:Предприятие 8.3 (BSL): черновик ответа клиенту через API Heli; код не проверялся на живой платформе 1С — [страница шаблона](https://getheli.ru/templates/1c?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) |
 
 Ключ во всех примерах берётся из переменной окружения `HELI_API_KEY` (см. [`.env.example`](.env.example)). В Google Таблицах — из свойств скрипта (см. [`google-sheets/`](google-sheets)).
 
@@ -132,14 +134,14 @@ curl "$HELI_BASE_URL/chat/completions" \
 ## Оплата и баланс
 
 - Предоплаченный рублёвый баланс, пополнение один к одному: сколько рублей заплатили, столько и на балансе. Комиссии уже внутри цены токена.
-- Способы пополнения: карта российского банка и СБП **от 100 ₽** (Робокасса), USDT **от 1 000 ₽**, счёт для ИП и ООО **от 1 000 ₽** (после зачисления — акт в PDF). Подробнее: [оплата в рублях](https://getheli.ru/docs/payment?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root).
+- Способы пополнения: карта российского банка и СБП **от 100 ₽** (Робокасса), счёт для ИП и ООО **от 1 000 ₽** (после зачисления — акт в PDF). Подробнее: [оплата в рублях](https://getheli.ru/docs/payment?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root).
 - Без подписки и абонентской платы: списание только за фактические запросы.
 - Баланс в минус не уходит: при нулевом балансе API возвращает `402 Payment Required`.
 
 ## Как получить ключ
 
 1. Зарегистрируйтесь на [getheli.ru](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) («Создать аккаунт»): по email с подтверждением почты или через Google / Яндекс ID.
-2. Скопируйте ключ `sk-heli-...` в кабинете. Ключ сразу после регистрации; **14 моделей `:free`** работают при балансе 0 ₽ после подтверждения email. Платные модели — после пополнения картой или СБП от 100 ₽, по счёту для ИП и ООО от 1 000 ₽ или USDT от 1 000 ₽. При нулевом балансе платная модель вернёт `402`.
+2. Скопируйте ключ `sk-heli-...` в кабинете. Ключ сразу после регистрации; **14 моделей `:free`** работают при балансе 0 ₽ после подтверждения email. Платные модели — после пополнения картой или СБП от 100 ₽, по счёту для ИП и ООО от 1 000 ₽. При нулевом балансе платная модель вернёт `402`.
 3. На один баланс можно выпустить несколько именованных ключей под проекты и сотрудников, отозвать ключ и смотреть статистику по каждому.
 
 ## Как перейти на Heli
@@ -188,7 +190,7 @@ API вернёт `402`, долг не образуется. После попо�
 - **Auth:** `Authorization: Bearer sk-heli-...`
 - **Endpoints:** chat completions (with streaming), messages (native Anthropic Messages for Claude Code), responses (OpenAI-compatible Responses API), models, embeddings, audio transcriptions (Whisper), speech, OCR (Mistral OCR compatible), videos (estimate, create, poll, cancel, MP4 download)
 - **Models:** `provider/model` slugs. Default in new examples: `thinkingmachines/inkling-2-mini`. Also `deepseek/deepseek-v4-flash`, `openai/gpt-4.1-mini`, `anthropic/claude-sonnet-4.6`. Catalog and prices: [getheli.ru/models](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)
-- **Payments:** Russian bank cards and SBP from 100 ₽, USDT from 1,000 ₽, invoices for companies from 1,000 ₽. Prepaid, pay-as-you-go, no subscription; `402` when the balance is zero for paid models. Key right after sign-up; 14 `:free` models work at zero balance after email confirmation.
+- **Payments:** Russian bank cards and SBP from 100 ₽, invoices for companies from 1,000 ₽. Prepaid, pay-as-you-go, no subscription; `402` when the balance is zero for paid models. Key right after sign-up; 14 `:free` models work at zero balance after email confirmation.
 - **Usage:** drop-in replacement for the official OpenAI SDKs, LangChain, n8n and Cursor: change `base_url` and the API key. See [`python/`](python), [`node/`](node), [`curl/`](curl), [`langchain/`](langchain), [`n8n/`](n8n), [`n8n/multi-model-journal/`](n8n/multi-model-journal), [`cursor/`](cursor), [`google-sheets/`](google-sheets), [`wb-ozon-reviews-bot/`](wb-ozon-reviews-bot), [`log-triage/`](log-triage), [`docs-rag/`](docs-rag), [`video-api/`](video-api).
 
 [Powered by Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)

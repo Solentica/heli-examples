@@ -1,6 +1,6 @@
 # Python: OpenAI SDK + Heli
 
-Официальный пакет `openai` работает с Heli без изменений — меняются только `base_url` и ключ.
+Официальный пакет `openai` работает с Heli без изменений — меняются только `base_url` и ключ; запросы к API идут из России без VPN.
 
 ```bash
 pip install -r requirements.txt
@@ -12,7 +12,7 @@ export HELI_API_KEY=sk-heli-ВАШ_КЛЮЧ
 | [chat.py](chat.py) | обычный запрос к модели | `POST /v1/chat/completions` |
 | [stream.py](stream.py) | потоковый ответ (`stream=True`) | `POST /v1/chat/completions` |
 | [embeddings.py](embeddings.py) | векторы для поиска и RAG | `POST /v1/embeddings` |
-| [transcribe.py](transcribe.py) | расшифровка аудио (Whisper) | `POST /v1/audio/transcriptions` |
+| [transcribe.py](transcribe.py) | расшифровка аудио (Whisper) — [Транскрибация и озвучка аудио через API из России: цены в ₽](https://getheli.ru/blog/transkribaciya-i-ozvuchka-audio-api-rossiya?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=python) | `POST /v1/audio/transcriptions` |
 | [list_models.py](list_models.py) | список моделей по ключу | `GET /v1/models` |
 | [errors.py](errors.py) | обработка 401 и 402 | — |
 

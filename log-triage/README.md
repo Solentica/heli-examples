@@ -2,6 +2,8 @@
 
 CLI на Python: загружаете фрагмент лога сервера или `git diff`, получаете структурированный JSON по каждому фрагменту и оценку стоимости запроса в рублях. Один ключ `sk-heli-…` открывает [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=log-triage) — более 1 500 моделей, а также модели для изображений, видео, аудио и 3D, без VPN, оплата в рублях.
 
+Описание шаблона на сайте: [страница шаблона](https://getheli.ru/templates/log-triage?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=log-triage).
+
 Ключ сразу после регистрации; первые запросы — после пополнения картой или СБП от 10 ₽ или тест-счёта по ИНН от 1 ₽. При нулевом балансе API возвращает `402`.
 
 ## Быстрый старт
