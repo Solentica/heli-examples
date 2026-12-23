@@ -1,6 +1,6 @@
 # Heli API Examples — OpenAI-совместимый API с оплатой в рублях, без VPN
 
-Примеры кода и настройки интеграций для [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) — OpenAI-совместимого API к более 450 моделей, а также модели для изображений, видео, аудио и 3D. Один ключ `sk-heli-...`, base URL `https://getheli.ru/v1`, оплата в рублях: картой российского банка, через СБП или по счёту для ИП и ООО. Модели ChatGPT (OpenAI), Claude (Anthropic), Gemini, DeepSeek и другие доступны из России без VPN.
+Примеры кода и настройки интеграций для [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) — OpenAI-совместимого API к более 1 300 моделей, а также модели для изображений, видео, аудио и 3D. Один ключ `sk-heli-...`, base URL `https://getheli.ru/v1`, оплата в рублях: картой российского банка, через СБП или по счёту для ИП и ООО. Модели ChatGPT (OpenAI), Claude (Anthropic), Gemini, DeepSeek и другие доступны из России без VPN.
 
 Для подключения достаточно заменить base URL на `https://getheli.ru/v1` и подставить ключ Heli. Код на официальных SDK OpenAI, LangChain, n8n и Cursor продолжает работать без переписывания.
 
@@ -73,6 +73,7 @@ curl "$HELI_BASE_URL/chat/completions" \
 | [`docs-rag/`](docs-rag) | локальный RAG по папке `.md`/`.txt` без внешней векторной БД |
 | [`video-api/`](video-api) | Video API: оценка стоимости, `max_cost_rub`, опрос статуса, скачивание MP4 (Python CLI и curl) |
 | [`telegram-bot/`](telegram-bot) | Telegram-бот на aiogram 3 с диалогом через chat completions API Heli |
+| [`1c/`](1c) | внешняя обработка 1С:Предприятие 8.3 (BSL): черновик ответа клиенту через API Heli; код не проверялся на живой платформе 1С |
 
 Ключ во всех примерах берётся из переменной окружения `HELI_API_KEY` (см. [`.env.example`](.env.example)). В Google Таблицах — из свойств скрипта (см. [`google-sheets/`](google-sheets)).
 
@@ -131,14 +132,14 @@ curl "$HELI_BASE_URL/chat/completions" \
 ## Оплата и баланс
 
 - Предоплаченный рублёвый баланс, пополнение один к одному: сколько рублей заплатили, столько и на балансе. Комиссии уже внутри цены токена.
-- Способы пополнения: карта российского банка и СБП (Робокасса), USDT, счёт для ИП и ООО (после зачисления — акт в PDF).
+- Способы пополнения: карта российского банка и СБП **от 100 ₽** (Робокасса), USDT **от 1 000 ₽**, счёт для ИП и ООО **от 1 000 ₽** (после зачисления — акт в PDF). Подробнее: [оплата в рублях](https://getheli.ru/docs/payment?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root).
 - Без подписки и абонентской платы: списание только за фактические запросы.
 - Баланс в минус не уходит: при нулевом балансе API возвращает `402 Payment Required`.
 
 ## Как получить ключ
 
 1. Зарегистрируйтесь на [getheli.ru](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) («Создать аккаунт»): по email с подтверждением почты или через Google / Яндекс ID.
-2. Скопируйте ключ `sk-heli-...` в кабинете. Ключ сразу после регистрации; первые запросы — после пополнения картой или СБП от 10 ₽ или тест-счёта по ИНН от 1 ₽. При нулевом балансе API возвращает `402`.
+2. Скопируйте ключ `sk-heli-...` в кабинете. Ключ сразу после регистрации; **14 моделей `:free`** работают при балансе 0 ₽ после подтверждения email. Платные модели — после пополнения картой или СБП от 100 ₽, по счёту для ИП и ООО от 1 000 ₽ или USDT от 1 000 ₽. При нулевом балансе платная модель вернёт `402`.
 3. На один баланс можно выпустить несколько именованных ключей под проекты и сотрудников, отозвать ключ и смотреть статистику по каждому.
 
 ## Как перейти на Heli
@@ -181,13 +182,13 @@ API вернёт `402`, долг не образуется. После попо�
 
 ## English
 
-**Heli** ([getheli.ru](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)) is an OpenAI-compatible API for more than 450 models, plus models for images, video, audio and 3D, with payments in Russian rubles and no VPN required. This repository contains minimal working examples.
+**Heli** ([getheli.ru](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)) is an OpenAI-compatible API for more than 1,300 models, plus models for images, video, audio and 3D, with payments in Russian rubles and no VPN required. This repository contains minimal working examples.
 
 - **Base URL:** `https://getheli.ru/v1`
 - **Auth:** `Authorization: Bearer sk-heli-...`
 - **Endpoints:** chat completions (with streaming), messages (native Anthropic Messages for Claude Code), responses (OpenAI-compatible Responses API), models, embeddings, audio transcriptions (Whisper), speech, OCR (Mistral OCR compatible), videos (estimate, create, poll, cancel, MP4 download)
 - **Models:** `provider/model` slugs. Default in new examples: `thinkingmachines/inkling-2-mini`. Also `deepseek/deepseek-v4-flash`, `openai/gpt-4.1-mini`, `anthropic/claude-sonnet-4.6`. Catalog and prices: [getheli.ru/models](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)
-- **Payments:** Russian bank cards, SBP, USDT, invoices for companies. Prepaid, pay-as-you-go, no subscription; `402` when the balance is zero. Key right after sign-up; first requests after topping up from 10 ₽ by card or SBP or from 1 ₽ via a test invoice by tax ID.
+- **Payments:** Russian bank cards and SBP from 100 ₽, USDT from 1,000 ₽, invoices for companies from 1,000 ₽. Prepaid, pay-as-you-go, no subscription; `402` when the balance is zero for paid models. Key right after sign-up; 14 `:free` models work at zero balance after email confirmation.
 - **Usage:** drop-in replacement for the official OpenAI SDKs, LangChain, n8n and Cursor: change `base_url` and the API key. See [`python/`](python), [`node/`](node), [`curl/`](curl), [`langchain/`](langchain), [`n8n/`](n8n), [`n8n/multi-model-journal/`](n8n/multi-model-journal), [`cursor/`](cursor), [`google-sheets/`](google-sheets), [`wb-ozon-reviews-bot/`](wb-ozon-reviews-bot), [`log-triage/`](log-triage), [`docs-rag/`](docs-rag), [`video-api/`](video-api).
 
 [Powered by Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)
