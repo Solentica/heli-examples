@@ -72,7 +72,7 @@ python qualify.py --input examples/emails.sample.csv --output qualified.csv
 
 Один ключ открывает более 1 500 моделей, а также модели для изображений, видео, аудио и 3D. По умолчанию в шаблоне — [`deepseek/deepseek-v4-flash`](https://getheli.ru/models/deepseek-deepseek-v4-flash?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem), другие слаги — в [каталоге Heli](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem).
 
-DeepSeek V4 Flash 0423 — 12,5 / 25 ₽ за 1 млн токенов (вход/выход). Проверено: 01.12.2026. Точный расчёт объёма — в [калькуляторе](https://getheli.ru/calculator?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem). Ориентировочная оценка около 0,006 ₽ за два коротких шага не является замером кабинета.
+DeepSeek V4 Flash — 11,5 / 22,5 ₽ за 1 млн токенов (вход/выход). Проверено: 24.12.2026. Точный расчёт объёма — в [калькуляторе](https://getheli.ru/calculator?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem). Ориентировочная оценка около 0,006 ₽ за два коротких шага не является замером кабинета.
 
 Документация API: [getheli.ru/docs](https://getheli.ru/docs?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=kvalifikaciya-pisem).
 
