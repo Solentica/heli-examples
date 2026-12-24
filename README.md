@@ -4,6 +4,17 @@
 
 Для подключения достаточно заменить base URL на `https://getheli.ru/v1` и подставить ключ Heli. Код на официальных SDK OpenAI, LangChain, n8n и Cursor продолжает работать без переписывания.
 
+## Студия Heli — тестируйте модели в браузере без кода
+
+Запущена **[Студия Heli](https://getheli.ru/app/playground?utm_source=github&utm_medium=readme&utm_campaign=studio_launch_2026_12)** — единое окно прямо в личном кабинете, работает без VPN и подписок.
+
+- **Более 1 500 моделей** в одном интерфейсе: Чат, Картинки, Видео, Аудио.
+- **Цена в рублях до запуска** — предварительный расчёт стоимости виден до отправки запроса или генерации.
+- **«Сравнить 2»** — сопоставление ответов двух моделей на одном промпте рядом.
+- **Кнопка «Код API»** (`cURL`, `Python`, `TypeScript`) в один клик — удобно сначала пощупать модель и подобрать промпт в браузере, а затем сразу перенести рабочий запрос в любой шаблон из этого репозитория.
+
+Для видео можно открыть [вкладку «Видео»](https://getheli.ru/app/playground?tab=video&utm_source=github&utm_medium=readme&utm_campaign=studio_launch_2026_12) или [«Картинки»](https://getheli.ru/app/playground?tab=images&utm_source=github&utm_medium=readme&utm_campaign=studio_launch_2026_12) в Студии; для автоматизации с оценкой стоимости и скачиванием MP4 — шаблон [`video-api/`](video-api).
+
 ## Технические параметры (quick reference)
 
 | Параметр | Значение |
@@ -14,6 +25,7 @@
 | Совместимость | официальные SDK OpenAI (Python, Node.js) и любой клиент, где можно задать `base_url` / `OPENAI_BASE_URL` |
 | Формат моделей | `provider/model`, дефолт новых примеров — `thinkingmachines/inkling-2-mini` |
 | Каталог моделей и цены в рублях | [getheli.ru/models](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) |
+| Студия в браузере (без кода) | [getheli.ru/app/playground](https://getheli.ru/app/playground?utm_source=github&utm_medium=readme&utm_campaign=studio_launch_2026_12) |
 | Документация | [getheli.ru/docs](https://getheli.ru/docs?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) |
 
 ## Быстрый старт (Python)
@@ -109,27 +121,18 @@ curl "$HELI_BASE_URL/chat/completions" \
 
 ## Недорогие модели для примеров
 
-Цены за 1 млн токенов (вход / выход), проверено 21.12.2026 по `getheli.ru/models.json`:
+Цены за 1 млн токенов (вход / выход), проверено 24.12.2026 по `getheli.ru/models.json`:
 
 | Модель | Вход, ₽ | Выход, ₽ |
 |--------|---------|----------|
-| `thinkingmachines/inkling-2-mini` | 3,5 | 14 |
-| `google/gemma-4-26b-a4b-it` | 10,5 | 31,5 |
-| `qwen/qwen3.8-27b` | 8,5 | 271,5 |
-| `deepseek/deepseek-v4-flash` | 12,5 | 25 |
+| `thinkingmachines/inkling-2-mini` | 4 | 14,5 |
+| `google/gemma-4-26b-a4b-it` | 11 | 32 |
+| `qwen/qwen3.8-27b` | 9 | 278 |
+| `deepseek/deepseek-v4-flash` | 11,5 | 22,5 |
 
 ## Модели за 0 ₽
 
 В каталоге Heli доступны 14 бесплатных моделей с суффиксом `:free` и ценой 0 ₽ за вход и выход (например, `google/gemma-4-26b-a4b-it:free` и `z-ai/glm-5.3:free`) — работают из России без VPN. Полный список и лимиты — на странице [бесплатных моделей](https://getheli.ru/free?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=free). В шаблонах `log-triage`, `docs-rag` и `telegram-bot/` модель задаётся переменной `HELI_MODEL`, поэтому переключиться на `:free` можно без правки кода: `HELI_MODEL=google/gemma-4-26b-a4b-it:free python ...`. В `telegram-bot/` по умолчанию уже указана `google/gemma-4-26b-a4b-it:free`.
-
-## Веб-студия без кода
-
-Перед интеграцией по API можно проверить промпты в браузере: расчёт стоимости до запуска и скачивание результата без написания кода.
-
-- [Веб-студия видео](https://getheli.ru/app/playground?tab=video&utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) — PixVerse V6, Veo 3.1, Kling, Grok, Wan, Seedance; длительность, разрешение, MP4 в браузере.
-- [Веб-студия изображений](https://getheli.ru/app/playground?tab=images&utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) — генерация изображений по промпту с предпросмотром цены.
-
-Шаблон с CLI и curl: [`video-api/`](video-api).
 
 ## Оплата и баланс
 
@@ -186,6 +189,7 @@ API вернёт `402`, долг не образуется. После попо�
 
 **Heli** ([getheli.ru](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)) is an OpenAI-compatible API for more than 1,500 models, plus models for images, video, audio and 3D, with payments in Russian rubles and no VPN required. This repository contains minimal working examples.
 
+- **Heli Studio:** [browser playground](https://getheli.ru/app/playground?utm_source=github&utm_medium=readme&utm_campaign=studio_launch_2026_12) without VPN or subscriptions — 1,500+ models across Chat, Images, Video, and Audio; upfront price in RUB before you send a request; **Compare 2** side-by-side on one prompt; one-click **API code** export (`cURL`, Python, TypeScript) to move a working request into any template in this repo.
 - **Base URL:** `https://getheli.ru/v1`
 - **Auth:** `Authorization: Bearer sk-heli-...`
 - **Endpoints:** chat completions (with streaming), messages (native Anthropic Messages for Claude Code), responses (OpenAI-compatible Responses API), models, embeddings, audio transcriptions (Whisper), speech, OCR (Mistral OCR compatible), videos (estimate, create, poll, cancel, MP4 download)
