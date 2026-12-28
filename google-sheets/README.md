@@ -27,13 +27,13 @@
 
 Без второго аргумента запрос идёт на `deepseek/deepseek-v4-flash`. Другой слаг берите из [каталога Heli](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=google-sheets-ask). В примерах этого репозитория уже есть `deepseek/deepseek-chat`, `openai/gpt-4.1-mini`, `openai/gpt-4.1`, `anthropic/claude-sonnet-4.6` и `google/gemma-4-26b-a4b-it`.
 
-После подтверждения email можно проверить формулу за 0 ₽ без пополнения баланса: укажите любую из 14 моделей с суффиксом `:free` из [бесплатных моделей Heli](https://getheli.ru/free?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=google-sheets-ask), например `=ASK(A2; "google/gemma-4-26b-a4b-it:free")`.
+После подтверждения email можно проверить формулу за 0 ₽ без пополнения баланса: укажите любую из 13 моделей с суффиксом `:free` из [бесплатных моделей Heli](https://getheli.ru/free?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=google-sheets-ask), например `=ASK(A2; "google/gemma-4-26b-a4b-it:free")`.
 
 | Формула | Поведение |
 |---------|-----------|
 | `=ASK("Кратко объясни VLOOKUP")` | модель по умолчанию `deepseek/deepseek-v4-flash` |
 | `=ASK(A1; "deepseek/deepseek-chat")` | тот же запрос, другая модель из каталога |
-| `=ASK(A2; "google/gemma-4-26b-a4b-it:free")` | тест за 0 ₽, одна из 14 моделей `:free` |
+| `=ASK(A2; "google/gemma-4-26b-a4b-it:free")` | тест за 0 ₽, одна из 13 моделей `:free` |
 
 В русской локали Google Таблиц аргументы часто разделяют точкой с запятой:
 
