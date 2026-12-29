@@ -122,13 +122,13 @@ curl "$HELI_BASE_URL/chat/completions" \
 
 ## Недорогие модели для примеров
 
-Цены за 1 млн токенов (вход / выход), проверено 28.12.2026 по `getheli.ru/models.json`:
+Цены за 1 млн токенов (вход / выход), проверено 29.12.2026 по `getheli.ru/models.json`:
 
 | Модель | Вход, ₽ | Выход, ₽ |
 |--------|---------|----------|
 | `thinkingmachines/inkling-2-mini` | 3,5 | 14 |
-| `google/gemma-4-26b-a4b-it` | 11 | 32 |
-| `qwen/qwen3.8-27b` | 8,5 | 276,5 |
+| `google/gemma-4-26b-a4b-it` | 9,5 | 27,5 |
+| `qwen/qwen3.8-27b` | 8,5 | 277,5 |
 | `deepseek/deepseek-v4-flash` | 11,5 | 22,5 |
 
 ## Модели за 0 ₽
