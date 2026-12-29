@@ -6,6 +6,8 @@
 
 Описание шаблона на сайте: [страница шаблона](https://getheli.ru/templates/1c?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=1c).
 
+Отдельный расширенный стартер с двумя обработками (черновик ответа + извлечение JSON) и офлайн-валидатором BSL: [Solentica/1c-heli](https://github.com/Solentica/1c-heli).
+
 **152-ФЗ:** не отправляйте в API персональные данные клиентов (ФИО, телефон, email, адрес и т. п.) без правового основания и соблюдения требований Федерального закона № 152-ФЗ. Перед продакшеном согласуйте обработку с юристом и ИБ.
 
 Один ключ `sk-heli-…` открывает [Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=1c) — более 1 500 моделей, а также модели для изображений, видео, аудио и 3D, из России без VPN, оплата в рублях. Base URL API: `https://getheli.ru/v1` (метод `POST /chat/completions`).
