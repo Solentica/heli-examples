@@ -4,6 +4,8 @@
 
 Описание шаблона на сайте: [страница шаблона](https://getheli.ru/templates/claude-code-setup?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=claude-code-setup).
 
+Отдельный расширенный стартер для 5 coding-агентов (Claude Code, Cursor, Codex CLI, Cline, Roo Code) со скриптами для macOS/Linux/Windows и офлайн-валидатором конфигов: [Solentica/claude-code-ru-heli](https://github.com/Solentica/claude-code-ru-heli).
+
 Это настройка локального CLI через переменные окружения, а не подписка и не кнопка в кабинете.
 
 ## Чеклист: три шага
