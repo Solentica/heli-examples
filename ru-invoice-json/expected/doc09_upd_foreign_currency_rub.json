@@ -1,0 +1,40 @@
+{
+  "doc_type": "invoice",
+  "doc_number": "INV-2026/1187",
+  "doc_date": "2026-12-15",
+  "seller_name": "ООО «Василёк-Интеграция»",
+  "seller_inn": "0009876547",
+  "seller_kpp": "000901001",
+  "buyer_name": "ООО «Ромашка-Агро»",
+  "buyer_inn": "0010987650",
+  "currency": "RUB",
+  "items": [
+    {
+      "name": "Лицензия ПО «DataLens Pro», 1 год",
+      "qty": 5.0,
+      "unit": "лиц.",
+      "unit_price": 11094.2,
+      "line_total": 66565.2,
+      "vat_rate": 20
+    },
+    {
+      "name": "Техническая поддержка Premium, 1 год",
+      "qty": 5.0,
+      "unit": "лиц.",
+      "unit_price": 3328.26,
+      "line_total": 19969.56,
+      "vat_rate": 20
+    },
+    {
+      "name": "Модуль интеграции с 1С",
+      "qty": 1.0,
+      "unit": "шт.",
+      "unit_price": 41603.27,
+      "line_total": 49923.92,
+      "vat_rate": 20
+    }
+  ],
+  "subtotal_without_vat": 113715.57,
+  "vat_total": 22743.11,
+  "total_with_vat": 136458.68
+}

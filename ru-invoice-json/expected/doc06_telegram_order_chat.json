@@ -1,0 +1,40 @@
+{
+  "doc_type": "chat_order",
+  "doc_number": "АС-312",
+  "doc_date": "2026-12-21",
+  "seller_name": "ООО «Василёк-Сервис»",
+  "seller_inn": "0016543210",
+  "seller_kpp": "001601001",
+  "buyer_name": "ООО «Ромашка-Логистик»",
+  "buyer_inn": "0002987657",
+  "currency": "RUB",
+  "items": [
+    {
+      "name": "Фильтр для воды Аквафор Кристалл",
+      "qty": 8.0,
+      "unit": "шт",
+      "unit_price": 3490.0,
+      "line_total": 27920.0,
+      "vat_rate": null
+    },
+    {
+      "name": "Картридж сменный Аквафор B100-6",
+      "qty": 3.0,
+      "unit": "шт",
+      "unit_price": 1250.0,
+      "line_total": 3750.0,
+      "vat_rate": null
+    },
+    {
+      "name": "Доставка по СПб",
+      "qty": 1.0,
+      "unit": null,
+      "unit_price": 1500.0,
+      "line_total": 1500.0,
+      "vat_rate": null
+    }
+  ],
+  "subtotal_without_vat": 33170.0,
+  "vat_total": 0.0,
+  "total_with_vat": 33170.0
+}

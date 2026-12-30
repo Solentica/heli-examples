@@ -1,0 +1,56 @@
+{
+  "doc_type": "quote",
+  "doc_number": "КП-556",
+  "doc_date": "2026-12-17",
+  "seller_name": "ООО «Ромашка-Офис»",
+  "seller_inn": "0003456786",
+  "seller_kpp": "000301001",
+  "buyer_name": "ООО «Лютик-Инжиниринг»",
+  "buyer_inn": "0036123454",
+  "currency": "RUB",
+  "items": [
+    {
+      "name": "Кресло офисное Ergo Black, сетка/ткань",
+      "qty": 12.0,
+      "unit": "шт.",
+      "unit_price": 18900.0,
+      "line_total": 272160.0,
+      "vat_rate": 20
+    },
+    {
+      "name": "Стол письменный Loft 1400х700, дуб сонома",
+      "qty": 12.0,
+      "unit": "шт.",
+      "unit_price": 12400.0,
+      "line_total": 178560.0,
+      "vat_rate": 20
+    },
+    {
+      "name": "Тумба мобильная с 3 ящиками",
+      "qty": 12.0,
+      "unit": "шт.",
+      "unit_price": 7350.0,
+      "line_total": 105840.0,
+      "vat_rate": 20
+    },
+    {
+      "name": "Сборка и расстановка мебели на объекте",
+      "qty": 1.0,
+      "unit": "усл.",
+      "unit_price": 15000.0,
+      "line_total": 18000.0,
+      "vat_rate": 20
+    },
+    {
+      "name": "Скидка 10% при заказе до 25.12.2026",
+      "qty": 1.0,
+      "unit": null,
+      "unit_price": -57456.0,
+      "line_total": -57456.0,
+      "vat_rate": 20
+    }
+  ],
+  "subtotal_without_vat": 430920.0,
+  "vat_total": 86184.0,
+  "total_with_vat": 517104.0
+}

@@ -1,0 +1,40 @@
+{
+  "doc_type": "act",
+  "doc_number": "А-0017",
+  "doc_date": "2026-12-14",
+  "seller_name": "ООО «Лютик-Гарант»",
+  "seller_inn": "0001234562",
+  "seller_kpp": "000101001",
+  "buyer_name": "ООО «Василёк-Логистик»",
+  "buyer_inn": "0010456787",
+  "currency": "RUB",
+  "items": [
+    {
+      "name": "Техническое обслуживание серверного оборудования, ART-104",
+      "qty": 1.0,
+      "unit": "усл",
+      "unit_price": 12500.0,
+      "line_total": 15000.0,
+      "vat_rate": 20
+    },
+    {
+      "name": "Настройка резервного копирования, ART-217",
+      "qty": 3.0,
+      "unit": "час",
+      "unit_price": 2400.0,
+      "line_total": 8640.0,
+      "vat_rate": 20
+    },
+    {
+      "name": "Выезд инженера в пределах КАД",
+      "qty": 2.0,
+      "unit": "выезд",
+      "unit_price": 1500.0,
+      "line_total": 3600.0,
+      "vat_rate": 20
+    }
+  ],
+  "subtotal_without_vat": 22700.0,
+  "vat_total": 4540.0,
+  "total_with_vat": 27240.0
+}

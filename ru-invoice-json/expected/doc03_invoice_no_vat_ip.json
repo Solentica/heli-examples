@@ -1,0 +1,40 @@
+{
+  "doc_type": "invoice",
+  "doc_number": "17",
+  "doc_date": "2026-12-09",
+  "seller_name": "ИП Зябликова Пелагея Тихоновна",
+  "seller_inn": "002345678922",
+  "seller_kpp": null,
+  "buyer_name": "ООО «Ромашка-Медиа»",
+  "buyer_inn": "0001987654",
+  "currency": "RUB",
+  "items": [
+    {
+      "name": "Разработка дизайн-макета лендинга (3 экрана)",
+      "qty": 1.0,
+      "unit": "усл.",
+      "unit_price": 45000.0,
+      "line_total": 45000.0,
+      "vat_rate": null
+    },
+    {
+      "name": "Вёрстка лендинга на Tilda, адаптив",
+      "qty": 1.0,
+      "unit": "усл.",
+      "unit_price": 28000.0,
+      "line_total": 28000.0,
+      "vat_rate": null
+    },
+    {
+      "name": "Подключение форм заявок и аналитики",
+      "qty": 4.0,
+      "unit": "час",
+      "unit_price": 1500.0,
+      "line_total": 6000.0,
+      "vat_rate": null
+    }
+  ],
+  "subtotal_without_vat": 79000.0,
+  "vat_total": 0.0,
+  "total_with_vat": 79000.0
+}
