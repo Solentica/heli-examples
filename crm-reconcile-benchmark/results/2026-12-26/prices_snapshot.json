@@ -1,0 +1,29 @@
+{
+  "source": "https://getheli.ru/v1/models",
+  "snapshot_at_msk": "2026-12-26 14:01:10 МСК",
+  "catalog_models_total": 1326,
+  "catalog_free_models": 14,
+  "models": {
+    "qwen/qwen3-coder-next": {
+      "currency": "RUB",
+      "input_per_1m": 17.09,
+      "output_per_1m": 113.94,
+      "cache_read_per_1m": 9.97,
+      "context_length": 262144
+    },
+    "deepseek/deepseek-v4-flash": {
+      "currency": "RUB",
+      "input_per_1m": 11.16,
+      "output_per_1m": 22.33,
+      "cache_read_per_1m": 2.23,
+      "context_length": 1048576
+    },
+    "deepseek/deepseek-v4.1-flash-1214": {
+      "currency": "RUB",
+      "input_per_1m": 2.85,
+      "output_per_1m": 14.24,
+      "cache_read_per_1m": 2.56,
+      "context_length": 1048576
+    }
+  }
+}
