@@ -19,6 +19,8 @@
 
 Тестовые документы синтетические и составлены со ставкой НДС 20%. С 1 января 2026 года основная ставка в России — 22%. Бенчмарк проверяет, как модель извлекает написанное в документе, а не правильность самой ставки.
 
+После замера в двух документах исправлены подпись письма (doc05) и КПП грузополучателя (doc10). Эти поля не входят в эталоны и в оценку, поэтому приведённые результаты получены на прежней редакции этих двух документов.
+
 Каждый ответ проходит строгий валидатор:
 
 1. Валидный JSON без лишней разметки.
@@ -111,6 +113,8 @@ Powered by Heli
 `ru-invoice-json` is a reproducible benchmark evaluating five models from the Heli catalog on extracting strict JSON from 10 messy Russian business documents (UPD, TORG-12, invoices with mixed VAT / discounts / USD-to-RUB conversion / noisy multi-TIN scans, acts with garbled characters, forwarded email quotes, and Telegram orders).
 
 The test documents are synthetic and use a 20% VAT rate. Since 1 January 2026 the standard rate in Russia is 22%. The benchmark checks how a model extracts what the document says, not whether the rate itself is correct.
+
+After the benchmark run, two documents were corrected: the email signature in doc05 and the consignee's KPP in doc10. These fields are not in the expected answers and are not scored; the results shown were obtained on the earlier versions of these two documents.
 
 ### Data & Privacy
 
