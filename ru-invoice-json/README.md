@@ -19,7 +19,7 @@
 
 Тестовые документы синтетические и составлены со ставкой НДС 20%. С 1 января 2026 года основная ставка в России — 22%. Бенчмарк проверяет, как модель извлекает написанное в документе, а не правильность самой ставки.
 
-После замера в двух документах исправлены подпись письма (doc05) и КПП грузополучателя (doc10). Эти поля не входят в эталоны и в оценку, поэтому приведённые результаты получены на прежней редакции этих двух документов.
+Замер от 28.12.2026 сделан на предыдущей редакции датасета. После него реквизиты и имена заменены на заведомо вымышленные, а в doc05 и doc10 исправлены подпись письма и КПП грузополучателя. На текущей редакции замер не повторяли.
 
 Каждый ответ проходит строгий валидатор:
 
@@ -114,7 +114,7 @@ Powered by Heli
 
 The test documents are synthetic and use a 20% VAT rate. Since 1 January 2026 the standard rate in Russia is 22%. The benchmark checks how a model extracts what the document says, not whether the rate itself is correct.
 
-After the benchmark run, two documents were corrected: the email signature in doc05 and the consignee's KPP in doc10. These fields are not in the expected answers and are not scored; the results shown were obtained on the earlier versions of these two documents.
+The benchmark run of 28 December 2026 used the previous version of the dataset. After it, company details and names were replaced with deliberately fictional ones, and the email signature in doc05 and the consignee's KPP in doc10 were corrected. The benchmark has not been rerun on the current version.
 
 ### Data & Privacy
 
