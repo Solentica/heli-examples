@@ -1,0 +1,40 @@
+{
+  "doc_type": "upd",
+  "doc_number": "238/26",
+  "doc_date": "2026-12-22",
+  "seller_name": "ООО «Лютик-Пак»",
+  "seller_inn": "0027319845",
+  "seller_kpp": "002701001",
+  "buyer_name": "ООО «Василёк-Ритейл»",
+  "buyer_inn": "0004555123",
+  "currency": "RUB",
+  "items": [
+    {
+      "name": "Поддон деревянный 1200х800 мм, 1 сорт",
+      "qty": 150.0,
+      "unit": "шт",
+      "unit_price": 412.0,
+      "line_total": 74160.0,
+      "vat_rate": 20
+    },
+    {
+      "name": "Стрейч-плёнка 500 мм, 20 мкм, 2 кг",
+      "qty": 40.0,
+      "unit": "рул",
+      "unit_price": 289.5,
+      "line_total": 13896.0,
+      "vat_rate": 20
+    },
+    {
+      "name": "Короб гофрокартонный Т-23 600х400х400",
+      "qty": 800.0,
+      "unit": "шт",
+      "unit_price": 47.8,
+      "line_total": 45888.0,
+      "vat_rate": 20
+    }
+  ],
+  "subtotal_without_vat": 111620.0,
+  "vat_total": 22324.0,
+  "total_with_vat": 133944.0
+}

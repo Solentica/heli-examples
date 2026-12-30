@@ -1,0 +1,56 @@
+{
+  "doc_type": "invoice",
+  "doc_number": "КГ-1208",
+  "doc_date": "2026-12-16",
+  "seller_name": "ООО «Лютик-Кофе»",
+  "seller_inn": "0015234562",
+  "seller_kpp": "001501001",
+  "buyer_name": "ООО «Василёк-Кейтеринг»",
+  "buyer_inn": "0024098764",
+  "currency": "RUB",
+  "items": [
+    {
+      "name": "Кофе зерновой Arabica Brazil Santos, 1 кг",
+      "qty": 12.0,
+      "unit": "кг",
+      "unit_price": 1450.0,
+      "line_total": 20880.0,
+      "vat_rate": 20
+    },
+    {
+      "name": "Чай чёрный листовой Assam, 250 г",
+      "qty": 30.0,
+      "unit": "уп.",
+      "unit_price": 320.0,
+      "line_total": 10560.0,
+      "vat_rate": 10
+    },
+    {
+      "name": "Сахар-песок фасованный, 1 кг",
+      "qty": 50.0,
+      "unit": "кг",
+      "unit_price": 78.5,
+      "line_total": 4317.5,
+      "vat_rate": 10
+    },
+    {
+      "name": "Подарочный сертификат «Кофейня» номинал 1 000 руб.",
+      "qty": 10.0,
+      "unit": "шт",
+      "unit_price": 1000.0,
+      "line_total": 10000.0,
+      "vat_rate": null
+    },
+    {
+      "name": "Сироп для кофе «Ваниль», 0,7 л",
+      "qty": 8.0,
+      "unit": "бут",
+      "unit_price": 610.0,
+      "line_total": 5856.0,
+      "vat_rate": 20
+    }
+  ],
+  "subtotal_without_vat": 45805.0,
+  "vat_total": 5808.5,
+  "total_with_vat": 51613.5
+}

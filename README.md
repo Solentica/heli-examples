@@ -92,6 +92,7 @@ curl "$HELI_BASE_URL/chat/completions" \
 | [`1c/`](1c) | внешняя обработка 1С:Предприятие 8.3 (BSL): черновик ответа клиенту через API Heli; код не проверялся на живой платформе 1С — [страница шаблона](https://getheli.ru/templates/1c?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root) |
 | [`Solentica/1c-heli`](https://github.com/Solentica/1c-heli) | отдельный стартер для 1С 8.3+ (BSL): общий модуль `HeliAPI.bsl`, черновик ответа, извлечение JSON, инструкция сборки `.epf` и офлайн-валидатор |
 | [`crm-reconcile-benchmark/`](crm-reconcile-benchmark) | воспроизводимый бенчмарк моделей на починке Python-модуля сверки заявок и CRM (5 классов багов, расчёт стоимости в ₽) — [статья с разбором](https://getheli.ru/blog/qwen3-coder-next-vs-deepseek-v4-flash-crm-benchmark?utm_source=github&utm_medium=readme&utm_campaign=crm-reconcile-benchmark) |
+| [`ru-invoice-json/`](ru-invoice-json) | воспроизводимый бенчмарк извлечения строгого JSON из 10 синтетических российских документов (УПД, ТОРГ-12, счета, акты, КП, переписки) с офлайн-валидатором и контролем бюджета |
 
 Ключ во всех примерах берётся из переменной окружения `HELI_API_KEY` (см. [`.env.example`](.env.example)). В Google Таблицах — из свойств скрипта (см. [`google-sheets/`](google-sheets)).
 
@@ -125,13 +126,13 @@ curl "$HELI_BASE_URL/chat/completions" \
 
 ## Недорогие модели для примеров
 
-Цены за 1 млн токенов (вход / выход), проверено 29.12.2026 по `getheli.ru/models.json`:
+Цены за 1 млн токенов (вход / выход), проверено 30.12.2026 по `getheli.ru/models.json`:
 
 | Модель | Вход, ₽ | Выход, ₽ |
 |--------|---------|----------|
-| `thinkingmachines/inkling-2-mini` | 3,5 | 14 |
-| `google/gemma-4-26b-a4b-it` | 9,5 | 27,5 |
-| `qwen/qwen3.8-27b` | 8,5 | 277,5 |
+| `thinkingmachines/inkling-2-mini` | 4 | 14,5 |
+| `google/gemma-4-26b-a4b-it` | 11 | 32 |
+| `qwen/qwen3.8-27b` | 9 | 278 |
 | `deepseek/deepseek-v4-flash` | 11,5 | 22,5 |
 
 ## Модели за 0 ₽
@@ -199,7 +200,7 @@ API вернёт `402`, долг не образуется. После попо�
 - **Endpoints:** chat completions (with streaming), messages (native Anthropic Messages for Claude Code), responses (OpenAI-compatible Responses API), models, embeddings, audio transcriptions (Whisper), speech, OCR (Mistral OCR compatible), videos (estimate, create, poll, cancel, MP4 download)
 - **Models:** `provider/model` slugs. Default in new examples: `thinkingmachines/inkling-2-mini`. Also `deepseek/deepseek-v4-flash`, `openai/gpt-4.1-mini`, `anthropic/claude-sonnet-4.6`. Catalog and prices: [getheli.ru/models](https://getheli.ru/models?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)
 - **Payments:** Russian bank cards and SBP from 100 ₽, invoices for companies from 1,000 ₽. Prepaid, pay-as-you-go, no subscription; `402` when the balance is zero for paid models. Key right after sign-up; 13 `:free` models work at zero balance after email confirmation.
-- **Usage:** drop-in replacement for the official OpenAI SDKs, LangChain, n8n and Cursor: change `base_url` and the API key. See [`python/`](python), [`node/`](node), [`curl/`](curl), [`langchain/`](langchain), [`n8n/`](n8n), [`Solentica/n8n-heli`](https://github.com/Solentica/n8n-heli), [`n8n/multi-model-journal/`](n8n/multi-model-journal), [`cursor/`](cursor), [`Solentica/claude-code-ru-heli`](https://github.com/Solentica/claude-code-ru-heli), [`google-sheets/`](google-sheets), [`wb-ozon-reviews-bot/`](wb-ozon-reviews-bot), [`log-triage/`](log-triage), [`docs-rag/`](docs-rag), [`video-api/`](video-api), [`1c/`](1c), [`Solentica/1c-heli`](https://github.com/Solentica/1c-heli), [`crm-reconcile-benchmark/`](crm-reconcile-benchmark) ([benchmark write-up](https://getheli.ru/blog/qwen3-coder-next-vs-deepseek-v4-flash-crm-benchmark?utm_source=github&utm_medium=readme&utm_campaign=crm-reconcile-benchmark)).
+- **Usage:** drop-in replacement for the official OpenAI SDKs, LangChain, n8n and Cursor: change `base_url` and the API key. See [`python/`](python), [`node/`](node), [`curl/`](curl), [`langchain/`](langchain), [`n8n/`](n8n), [`Solentica/n8n-heli`](https://github.com/Solentica/n8n-heli), [`n8n/multi-model-journal/`](n8n/multi-model-journal), [`cursor/`](cursor), [`Solentica/claude-code-ru-heli`](https://github.com/Solentica/claude-code-ru-heli), [`google-sheets/`](google-sheets), [`wb-ozon-reviews-bot/`](wb-ozon-reviews-bot), [`log-triage/`](log-triage), [`docs-rag/`](docs-rag), [`video-api/`](video-api), [`1c/`](1c), [`Solentica/1c-heli`](https://github.com/Solentica/1c-heli), [`crm-reconcile-benchmark/`](crm-reconcile-benchmark) ([benchmark write-up](https://getheli.ru/blog/qwen3-coder-next-vs-deepseek-v4-flash-crm-benchmark?utm_source=github&utm_medium=readme&utm_campaign=crm-reconcile-benchmark)), [`ru-invoice-json/`](ru-invoice-json).
 
 [Powered by Heli](https://getheli.ru?utm_source=github&utm_medium=readme&utm_campaign=heli-examples&utm_content=root)
 

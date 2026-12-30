@@ -1,0 +1,48 @@
+{
+  "doc_type": "torg12",
+  "doc_number": "Т-2291",
+  "doc_date": "2026-12-03",
+  "seller_name": "ООО «Лютик-Электро»",
+  "seller_inn": "0071234566",
+  "seller_kpp": "007101001",
+  "buyer_name": "ООО «Василёк-Монтаж»",
+  "buyer_inn": "0058345676",
+  "currency": "RUB",
+  "items": [
+    {
+      "name": "Кабель силовой ВВГнг(А)-LS 3х2,5 мм2, бухта 100 м",
+      "qty": 3.0,
+      "unit": "уп.",
+      "unit_price": 12500.5,
+      "line_total": 45001.8,
+      "vat_rate": 20
+    },
+    {
+      "name": "Автоматический выключатель модульный ВА47-29 1P 16А характеристика C",
+      "qty": 24.0,
+      "unit": "шт.",
+      "unit_price": 386.4,
+      "line_total": 11128.32,
+      "vat_rate": 20
+    },
+    {
+      "name": "Гофротруба ПВХ d20 мм с протяжкой, серая",
+      "qty": 10.0,
+      "unit": "уп.",
+      "unit_price": 742.15,
+      "line_total": 8905.8,
+      "vat_rate": 20
+    },
+    {
+      "name": "Коробка распределительная 100х100х50 мм IP55",
+      "qty": 50.0,
+      "unit": "шт.",
+      "unit_price": 118.9,
+      "line_total": 7134.0,
+      "vat_rate": 20
+    }
+  ],
+  "subtotal_without_vat": 60141.6,
+  "vat_total": 12028.32,
+  "total_with_vat": 72169.92
+}

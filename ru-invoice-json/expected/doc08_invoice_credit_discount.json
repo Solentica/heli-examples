@@ -1,0 +1,48 @@
+{
+  "doc_type": "invoice",
+  "doc_number": "1543",
+  "doc_date": "2026-12-18",
+  "seller_name": "ООО «Ромашка-Канц»",
+  "seller_inn": "0008765435",
+  "seller_kpp": "000801001",
+  "buyer_name": "ООО «Лютик-Строй»",
+  "buyer_inn": "0025678905",
+  "currency": "RUB",
+  "items": [
+    {
+      "name": "Картридж лазерный HP W1106A",
+      "qty": 10.0,
+      "unit": "шт",
+      "unit_price": 4350.0,
+      "line_total": 52200.0,
+      "vat_rate": 20
+    },
+    {
+      "name": "Бумага офисная А4, 500 л.",
+      "qty": 60.0,
+      "unit": "пач",
+      "unit_price": 345.0,
+      "line_total": 24840.0,
+      "vat_rate": 20
+    },
+    {
+      "name": "Возврат: Картридж лазерный HP W1106A (брак, накладная № 881 от 02.12.2026)",
+      "qty": -2.0,
+      "unit": "шт",
+      "unit_price": 4350.0,
+      "line_total": -10440.0,
+      "vat_rate": 20
+    },
+    {
+      "name": "Скидка постоянного клиента 5%",
+      "qty": 1.0,
+      "unit": null,
+      "unit_price": -3330.0,
+      "line_total": -3330.0,
+      "vat_rate": 20
+    }
+  ],
+  "subtotal_without_vat": 52725.0,
+  "vat_total": 10545.0,
+  "total_with_vat": 63270.0
+}

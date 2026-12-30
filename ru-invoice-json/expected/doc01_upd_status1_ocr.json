@@ -1,0 +1,40 @@
+{
+  "doc_type": "upd",
+  "doc_number": "УПД-000417",
+  "doc_date": "2026-12-14",
+  "seller_name": "ООО «Ромашка-Склад»",
+  "seller_inn": "0014520313",
+  "seller_kpp": "001401001",
+  "buyer_name": "ООО «Василёк-Трейд»",
+  "buyer_inn": "0047118262",
+  "currency": "RUB",
+  "items": [
+    {
+      "name": "Бумага офисная SvetoCopy A4, 80 г/м2, 500 л.",
+      "qty": 40.0,
+      "unit": "пач",
+      "unit_price": 312.5,
+      "line_total": 15000.0,
+      "vat_rate": 20
+    },
+    {
+      "name": "Картридж лазерный HP CF259A (совместимый)",
+      "qty": 6.0,
+      "unit": "шт",
+      "unit_price": 2890.0,
+      "line_total": 20808.0,
+      "vat_rate": 20
+    },
+    {
+      "name": "Степлер металлический №24/6",
+      "qty": 15.0,
+      "unit": "шт",
+      "unit_price": 418.33,
+      "line_total": 7529.94,
+      "vat_rate": 20
+    }
+  ],
+  "subtotal_without_vat": 36114.95,
+  "vat_total": 7222.99,
+  "total_with_vat": 43337.94
+}

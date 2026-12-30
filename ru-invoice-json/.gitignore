@@ -1,0 +1,10 @@
+runs/
+results/
+results.json
+SUMMARY.md
+prices_snapshot.json
+run.log
+run_stdout.log
+.env
+__pycache__/
+.pytest_cache/
